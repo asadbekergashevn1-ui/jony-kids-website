@@ -2,7 +2,7 @@
    Network-first for the app shell (admins always get the latest panel when online,
    and it still opens offline from cache). Supabase API + all POSTs go straight to the
    network and are never cached. */
-const CACHE = 'jk-lidlar-v3';
+const CACHE = 'jk-lidlar-v16';
 const SHELL = [
   '/lidlar/',
   '/lidlar/index.html',

@@ -115,10 +115,208 @@
   .save-ok{font-size:13px;color:#2a8a57;font-weight:600;opacity:0;transition:opacity .2s}
   .save-ok.show{opacity:1}
 
+
+  /* ---------- VIEW TABS ---------- */
+  .viewtabs{display:flex;gap:8px;margin-bottom:18px}
+  .vtab{border:1.5px solid var(--line);background:#fff;color:#53617a;border-radius:12px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer;transition:all .15s}
+  .vtab:hover{border-color:#c9d8ea}
+  .vtab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+  /* ---------- ANALYTICS ---------- */
+  .an-viz{--s1:#1F92FC;--s2:#eb6834;--s3:#1baf7a;--s4:#6250d6}
+  .an-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+  .an-chip{border:1.5px solid var(--line);background:#fff;color:#53617a;border-radius:999px;padding:8px 15px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+  .an-chip:hover{border-color:#c9d8ea}
+  .an-chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .an-dates{display:flex;gap:6px;align-items:center;margin-left:auto;flex-wrap:wrap}
+  .an-dates input{border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13px;color:var(--ink);background:#fff}
+  .an-note{font-size:14.5px;line-height:1.75;color:var(--muted);margin:-4px 0 14px}
+  .kpi-wrap{position:relative}
+  .kpis{display:flex;gap:14px;overflow-x:auto;scroll-behavior:smooth;scroll-snap-type:x proximity;
+        padding:3px 3px 12px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#dbe4ef transparent}
+  .kpis::-webkit-scrollbar{height:7px}
+  .kpis::-webkit-scrollbar-thumb{background:#dbe4ef;border-radius:4px}
+  .kpis::-webkit-scrollbar-track{background:transparent}
+  .kpi-nav{position:absolute;top:44%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;
+           border:1px solid var(--line);background:#fff;color:#53617a;font-size:20px;line-height:1;cursor:pointer;
+           box-shadow:0 6px 18px -8px rgba(16,40,80,.45);display:none;align-items:center;justify-content:center;z-index:3;
+           transition:opacity .2s,background .15s}
+  .kpi-nav:hover{background:#f4f8fd}
+  .kpi-nav.prev{left:-12px}
+  .kpi-nav.next{right:-12px}
+  .kpi-nav.off{opacity:.3;pointer-events:none}
+  @media (hover:hover) and (min-width:900px){ .kpi-nav{display:flex} }
+  .kpi{flex:0 0 234px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--kc,var(--blue));border-radius:16px;padding:20px 20px 18px}
+  .kpi .l{font-size:14.5px;line-height:1.45;color:var(--muted);font-weight:600}
+  .kpi .n{font-family:Fredoka,sans-serif;font-weight:700;font-size:38px;line-height:1.05;margin-top:10px;letter-spacing:-.01em}
+  .kpi .d{font-size:13.5px;font-weight:700;margin-top:8px}
+  .kpi .d.up{color:#1a7f4f}
+  .kpi .d.down{color:#c23b3b}
+  .kpi .d.flat{color:var(--muted)}
+  .an-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:16px}
+  .an-card h3{font-family:Fredoka,sans-serif;font-weight:600;font-size:17.5px;margin:0}
+  .an-card .sub{font-size:15px;line-height:1.6;color:var(--muted);margin:6px 0 20px}
+  /* Tilda-style: one question per block, with room to breathe between them */
+  .antabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 30px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .atab{border:1.5px solid var(--line);background:#fff;color:#53617a;border-radius:12px;padding:10px 20px;
+        font-size:14.5px;font-weight:700;cursor:pointer;transition:all .15s}
+  .atab:hover{border-color:#c9d8ea}
+  .atab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .an-sec[hidden]{display:none}
+  @media (max-width:560px){ .atab{padding:9px 14px;font-size:13.5px} }
+  .an-sec{margin:0 0 78px}
+  .an-sec:last-child{margin-bottom:24px}
+  .an-q{font-family:Fredoka,sans-serif;font-weight:600;font-size:25px;line-height:1.3;margin:0 0 18px;color:var(--ink)}
+  .an-sub2{font-size:15px;line-height:1.65;color:var(--muted);margin:10px 0 24px}
+  .an-sechead{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 18px}
+  .an-sechead .an-q{margin:0}
+  .an-secfilter{display:flex;gap:6px;flex-wrap:wrap}
+  .an-chip.sm{padding:6px 12px;font-size:12.5px}
+  .kpi .s{font-size:12.5px;line-height:1.45;color:var(--muted);margin-top:7px}
+  .an-sub2 b{color:#3a4860}
+  /* sections ease in instead of snapping into place */
+  .an-sec{opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .5s cubic-bezier(.16,.9,.3,1)}
+  .an-sec.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){ .an-sec{transition:none;opacity:1;transform:none} }
+  .chartbox{position:relative}
+  .an-halo,.an-act{pointer-events:none;transition:cx .13s ease-out,cy .13s ease-out,opacity .16s ease}
+  .tip{position:absolute;pointer-events:none;background:#17233b;color:#fff;border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.55;opacity:0;transition:opacity .12s;white-space:nowrap;z-index:5;box-shadow:0 12px 26px -12px rgba(0,0,0,.6)}
+  .bars{display:flex;flex-direction:column;gap:14px}
+  .bar-row{display:grid;grid-template-columns:minmax(118px,1.05fr) 2.2fr auto;gap:16px;align-items:center;font-size:16px;line-height:1.5}
+  .bar-row .lab{color:var(--ink);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar-track{background:#f1f5fa;border-radius:8px;height:18px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:6px;width:0;transition:width .8s cubic-bezier(.25,.9,.3,1)}
+  .an-area{opacity:0;transition:opacity .6s ease}
+  .an-area.in{opacity:.10}
+  .an-dot{opacity:0;transition:opacity .45s ease}
+  .an-dot.in{opacity:1}
+  @media (prefers-reduced-motion:reduce){ .bar-fill,.an-area,.an-dot{transition:none} }
+  .bar-row .val{font-weight:700;font-size:16px;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .an-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .an-table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5}
+  .an-table th{text-align:left;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#8d9bb0;font-weight:700;padding:10px;border-bottom:1px solid var(--line)}
+  .an-table td{padding:15px 10px;border-bottom:1px solid #f0f4f9;vertical-align:middle}
+  .an-table tr:last-child td{border-bottom:none}
+  .an-empty{padding:26px;text-align:center;color:var(--muted);font-size:14px}
+  .an-xscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .an-c1{min-width:110px;max-width:300px}
+  @media (max-width:860px){ .an-two{grid-template-columns:1fr} }
+  @media (max-width:560px){
+    .an-table{font-size:14px}
+    .an-table th,.an-table td{padding:11px 6px}
+    .an-c1{min-width:0;max-width:150px}
+    .an-card{padding:16px 14px}
+    .an-q{font-size:21px}
+    .bar-row{grid-template-columns:minmax(96px,1fr) 1.5fr auto;gap:10px;font-size:14.5px}
+    .bar-row .val{font-size:14.5px}
+    .an-sec{margin-bottom:58px}
+    .an-dates{margin-left:0;width:100%}
+  }
+
   @media (max-width:720px){
     .hide-sm{display:none}
     .drawer{width:100%}
     main{padding:14px}
+  }
+
+  /* ===== element explorer: live phone preview + per-button funnel ===== */
+  .ex-wrap{display:grid;grid-template-columns:302px 1fr;gap:28px;align-items:start}
+  .ex-phone{position:sticky;top:16px;width:302px}
+  .ex-shell{width:302px;height:618px;border-radius:40px;border:9px solid #16233a;background:#16233a;
+            box-shadow:0 26px 56px -26px rgba(12,32,68,.55);overflow:hidden}
+  .ex-stage{position:relative;width:100%;height:100%;overflow:hidden;border-radius:31px;background:#fff}
+  .ex-stage iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#fff}
+  .ex-pins{position:absolute;inset:0;pointer-events:none}
+  .ex-pin{position:absolute;min-width:27px;height:27px;padding:0 8px;border:none;border-radius:999px;
+          background:var(--blue);color:#fff;font:700 13px/1 inherit;display:flex;align-items:center;justify-content:center;
+          transform:translate(-50%,-50%);box-shadow:0 5px 14px -3px rgba(31,146,252,.85);pointer-events:auto;cursor:pointer;
+          transition:transform .18s ease,background .18s ease}
+  .ex-pin:hover,.ex-pin.on{background:#eb6834;z-index:4;
+          transform:translate(-50%,-50%) scale(1.28);box-shadow:0 7px 18px -3px rgba(235,104,52,.9)}
+  .ex-hint{font-size:13.5px;line-height:1.55;color:var(--muted);text-align:center;margin:12px 4px 0}
+  .ex-list{display:flex;flex-direction:column}
+  .ex-row{display:grid;grid-template-columns:32px 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;
+          padding:15px 13px;border-radius:15px;border:1.5px solid transparent;background:none;cursor:pointer;
+          font:inherit;color:inherit;transition:background .15s ease,border-color .15s ease}
+  .ex-row:hover{background:#f7fafe}
+  .ex-row.on{background:#f2f8ff;border-color:#cfe6ff}
+  .ex-where{display:inline-block;vertical-align:middle;margin-left:7px;background:#f1f5fa;color:#7b8ba3;
+             border-radius:6px;padding:2px 8px;font-size:11.5px;font-weight:700;letter-spacing:.01em}
+  .ex-row.zero .ex-name{color:#8d9bb0;font-weight:600}
+  .ex-row.zero .ex-num{background:#f4f7fb;color:#a7b4c6}
+  .ex-row.zero .ex-right b{color:#a7b4c6}
+  .ex-num{width:28px;height:28px;border-radius:50%;background:#eef4fc;color:#4a6c92;
+          font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .ex-row.on .ex-num{background:var(--blue);color:#fff}
+  .ex-name{display:block;font-size:16.5px;font-weight:700;line-height:1.35;color:var(--ink);
+           overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ex-flow{display:block;font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+  .ex-mini{display:block;height:7px;border-radius:5px;background:#f1f5fa;overflow:hidden;margin-top:8px}
+  .ex-mini i{display:block;height:100%;width:0;border-radius:5px;background:var(--blue);
+             transition:width .8s cubic-bezier(.25,.9,.3,1)}
+  .ex-right{text-align:right;white-space:nowrap}
+  .ex-right b{display:block;font-family:Fredoka,sans-serif;font-size:21px;line-height:1}
+  .ex-right span{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:3px}
+
+  /* big funnel pills inside the element detail */
+  .ex-det{border-top:1px solid var(--line);margin-top:22px;padding-top:22px}
+  .ex-big{font-family:Fredoka,sans-serif;font-weight:700;font-size:46px;line-height:1;letter-spacing:-.02em}
+  .ex-pill{height:46px;border-radius:999px;display:flex;align-items:center;justify-content:flex-end;gap:8px;
+           padding:0 18px;color:#fff;font-weight:700;width:0;transition:width .85s cubic-bezier(.25,.9,.3,1);min-width:92px}
+  .ex-pill small{font-weight:600;opacity:.85;font-size:12.5px}
+  .ex-pills{display:flex;flex-direction:column;gap:11px;margin-top:18px}
+
+  /* ===== heatmap: weekday x hour ===== */
+  .hm{display:grid;grid-template-columns:38px 1fr;gap:8px;align-items:center}
+  .hm-grid{display:grid;grid-template-columns:repeat(24,1fr);gap:3px}
+  .hm-c{aspect-ratio:1;border-radius:4px;background:#f1f5fa;transition:transform .12s ease}
+  .hm-c:hover{transform:scale(1.35);position:relative;z-index:2}
+  .hm-d{font-size:12px;color:var(--muted);font-weight:700;text-align:right;padding-right:2px}
+  .hm-x{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;font-size:10.5px;color:#9aa7bd;margin-top:6px;text-align:center}
+  .hm-top{display:inline-block;background:#f2f8ff;border:1px solid #cfe6ff;color:#1a5fa0;border-radius:999px;
+          padding:7px 15px;font-size:13.5px;font-weight:700;margin-bottom:16px}
+
+  /* ===== country rows ===== */
+  .geo-row{display:grid;grid-template-columns:30px 1fr 2fr auto;gap:14px;align-items:center;padding:11px 0;
+           border-bottom:1px solid #f0f4f9;font-size:16px}
+  .geo-row:last-child{border-bottom:none}
+  .geo-f{font-size:19px;line-height:1.2;text-align:center;font-weight:700;color:#4a6c92}
+  .geo-n{font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  /* ===== visitors ===== */
+  .vz-row{display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:center;padding:13px 0;
+          border-bottom:1px solid #f0f4f9;font-size:15px}
+  .vz-row:last-child{border-bottom:none}
+  .vz-tag{display:inline-block;background:#f1f5fa;border-radius:999px;padding:4px 11px;font-size:12.5px;
+          font-weight:700;color:#4a6c92}
+  .vz-tag.paid{background:#fdf0e9;color:#b45420}
+  .vz-tag.lead{background:#e9f8f0;color:#15764a}
+  .vz-dots{display:flex;gap:3px}
+  .vz-dots i{width:7px;height:7px;border-radius:50%;background:#cfdbea;display:block}
+  .vz-dots i.on{background:var(--blue)}
+  .vz-when{color:var(--muted);font-size:13.5px;white-space:nowrap}
+
+  /* ===== site speed ===== */
+  .sp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .sp-c{border:1px solid var(--line);border-radius:15px;padding:16px 18px}
+  .sp-c .k{font-size:14px;color:var(--muted);font-weight:600;display:flex;justify-content:space-between;gap:10px;align-items:center}
+  .sp-c .v{font-family:Fredoka,sans-serif;font-weight:700;font-size:31px;line-height:1.1;margin:8px 0 6px}
+  .sp-c .h{font-size:13px;line-height:1.55;color:var(--muted)}
+  .sp-b{border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700}
+  .sp-b.good{background:#e9f8f0;color:#15764a}
+  .sp-b.mid{background:#fff5e4;color:#9a6508}
+  .sp-b.bad{background:#fdeceb;color:#b2302f}
+
+  /* ===== source filter bar ===== */
+  .src-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 22px}
+  .src-bar .src-clear{background:#fdf0e9;border-color:#f6d3c0;color:#b45420}
+  .src-bar .src-clear:hover{border-color:#eab79a}
+  .src-bar .lbl{font-size:13.5px;color:var(--muted);font-weight:600;margin-right:2px}
+
+  @media (max-width:980px){
+    .ex-wrap{grid-template-columns:1fr}
+    .ex-phone{position:static;margin:0 auto}
+    .sp-grid{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -153,6 +351,11 @@
   </header>
 
   <main>
+    <div class="viewtabs">
+      <button class="vtab active" type="button" data-view="leads">Lidlar</button>
+      <button class="vtab" type="button" data-view="analytics">Analitika</button>
+    </div>
+    <div id="leadsView">
     <div class="stats" id="stats"></div>
 
     <div class="controls">
@@ -171,12 +374,277 @@
       <table>
         <thead>
           <tr>
-            <th>Ism</th><th>Telefon</th><th class="hide-sm">Kurs</th><th class="hide-sm">Sana</th><th>Bosqich</th><th class="hide-sm">Manba</th>
+            <th>Ism</th><th>Telefon</th><th class="hide-sm">Kurs</th><th class="hide-sm">Termiz</th><th class="hide-sm">Sana</th><th>Bosqich</th><th class="hide-sm">Manba</th>
           </tr>
         </thead>
         <tbody id="rows"></tbody>
       </table>
       <div class="empty hidden" id="emptyState"><div class="big">📭</div><div id="emptyText">Hali lid yo'q.</div></div>
+    </div>
+    </div>
+
+    <!-- ============ ANALYTICS ============ -->
+    <div id="analyticsView" class="hidden an-viz">
+      <div class="an-filters">
+        <button class="an-chip" type="button" data-pr="today">Bugun</button>
+        <button class="an-chip active" type="button" data-pr="7">7 kun</button>
+        <button class="an-chip" type="button" data-pr="30">30 kun</button>
+        <button class="an-chip" type="button" data-pr="90">90 kun</button>
+        <div class="an-dates">
+          <input type="date" id="anFrom" aria-label="Boshlanish sanasi">
+          <span style="color:var(--muted)">&mdash;</span>
+          <input type="date" id="anTo" aria-label="Tugash sanasi">
+          <button class="btn btn-ghost btn-sm" type="button" id="anApply">Ko'rish</button>
+        </div>
+      </div>
+
+      <div class="antabs" id="anTabs">
+        <button class="atab active" type="button" data-tab="umumiy">Umumiy</button>
+        <button class="atab" type="button" data-tab="reklama">Reklama</button>
+        <button class="atab" type="button" data-tab="maqsad">Maqsadlar</button>
+        <button class="atab" type="button" data-tab="batafsil">Batafsil</button>
+      </div>
+
+      <!-- ===== manba bo'yicha filtr: quyidagi barcha bo'limlarga ta'sir qiladi ===== -->
+      <div class="src-bar" id="anSrcBar"></div>
+      <section class="an-sec" data-tab="umumiy">
+        <div class="an-sechead">
+        <h2 class="an-q">Qancha odam keldi va necha lid bo'ldi?</h2>
+        <div class="an-secfilter" data-sec="main">
+          <button class="an-chip sm" type="button" data-pr="today">Bugun</button>
+          <button class="an-chip sm active" type="button" data-pr="7">7 kun</button>
+          <button class="an-chip sm" type="button" data-pr="30">30 kun</button>
+          <button class="an-chip sm" type="button" data-pr="90">90 kun</button>
+        </div>
+      </div>
+        <div class="kpi-wrap">
+          <button class="kpi-nav prev off" type="button" aria-label="Chapga surish">&lsaquo;</button>
+          <div class="kpis" id="anKpis"></div>
+          <button class="kpi-nav next" type="button" aria-label="O'ngga surish">&rsaquo;</button>
+        </div>
+        <p class="an-sub2" id="anKpiSub"></p>
+        <div class="an-card">
+          <h3>Kun bo'yicha</h3>
+          <div class="sub" id="anTrendSub"></div>
+          <div class="chartbox" id="anTrend"></div>
+        </div>
+      </section>
+      <section class="an-sec" data-tab="umumiy">
+        <div class="an-sechead">
+          <h2 class="an-q">Saytda nimani bosishyapti?</h2>
+          <div class="an-secfilter" data-sec="els">
+            <button class="an-chip sm" type="button" data-pr="today">Bugun</button>
+            <button class="an-chip sm active" type="button" data-pr="7">7 kun</button>
+            <button class="an-chip sm" type="button" data-pr="30">30 kun</button>
+            <button class="an-chip sm" type="button" data-pr="90">90 kun</button>
+          </div>
+        </div>
+        <div class="an-card">
+          <div class="sub">Telefondagi raqamli nuqtani yoki ro'yxatdagi qatorni bosing &mdash;
+            ikkalasi bir-biriga bog'langan. Bu yerdagi bosishlar statistikaga qo'shilmaydi.</div>
+          <div class="ex-wrap">
+            <div class="ex-phone">
+              <div class="ex-shell"><div class="ex-stage" id="exStage"></div></div>
+              <p class="ex-hint" id="exHint">Saytning jonli ko'rinishi</p>
+            </div>
+            <div>
+              <div class="ex-list" id="exList"></div>
+              <div id="exDet"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="an-sec" data-tab="umumiy">
+        <div class="an-sechead">
+        <h2 class="an-q">Lidlar qayerdan kelyapti?</h2>
+        <div class="an-secfilter" data-sec="sources">
+          <button class="an-chip sm" type="button" data-pr="today">Bugun</button>
+          <button class="an-chip sm active" type="button" data-pr="7">7 kun</button>
+          <button class="an-chip sm" type="button" data-pr="30">30 kun</button>
+          <button class="an-chip sm" type="button" data-pr="90">90 kun</button>
+        </div>
+      </div>
+        <div class="an-card">
+          <div class="sub">Lidlarning o'zi qaysi kanaldan kelgan &mdash; kuzatuv yoqilishidan oldingilari ham,
+            reklama havolasidagi belgilar bo'yicha tiklandi</div>
+          <div id="anLeadSources"></div>
+          <h3 style="margin-top:26px">Tashriflar bo'yicha</h3>
+          <div class="sub">Bu jadval faqat kuzatuv yoqilgandan beri (19-noyabr) to'ldiriladi</div>
+          <div id="anSources"></div>
+        </div>
+      </section>
+      <section class="an-sec" data-tab="umumiy">
+        <div class="an-sechead">
+        <h2 class="an-q">Odamlar qayerda to'xtab qolyapti?</h2>
+        <div class="an-secfilter" data-sec="funnel">
+          <button class="an-chip sm" type="button" data-pr="today">Bugun</button>
+          <button class="an-chip sm active" type="button" data-pr="7">7 kun</button>
+          <button class="an-chip sm" type="button" data-pr="30">30 kun</button>
+          <button class="an-chip sm" type="button" data-pr="90">90 kun</button>
+        </div>
+      </div>
+        <div class="an-card">
+          <div class="sub">Tashrifdan lidgacha bo'lgan yo'l</div>
+          <div id="anFunnel"></div>
+        </div>
+      </section>
+      <section class="an-sec" data-tab="reklama">
+        <div class="an-sechead">
+          <h2 class="an-q">Reklama qanday ishlayapti?</h2>
+          <div class="an-secfilter" data-sec="ads">
+            <button class="an-chip sm" type="button" data-pr="today">Bugun</button>
+            <button class="an-chip sm active" type="button" data-pr="7">7 kun</button>
+            <button class="an-chip sm" type="button" data-pr="30">30 kun</button>
+            <button class="an-chip sm" type="button" data-pr="90">90 kun</button>
+          </div>
+        </div>
+        <div class="an-card">
+          <div class="sub" id="anAdsSub"></div>
+          <div id="anAdsSplit"></div>
+          <h3 style="margin-top:28px">E'lonlar bo'yicha</h3>
+          <div class="sub" id="anAdsTop"></div>
+          <div id="anAdsCamp"></div>
+        </div>
+      </section>
+      <section class="an-sec" data-tab="maqsad">
+        <div class="an-sechead">
+        <h2 class="an-q">Qaysi tugmalar ko'p bosilyapti?</h2>
+        <div class="an-secfilter" data-sec="clicks">
+          <button class="an-chip sm" type="button" data-pr="today">Bugun</button>
+          <button class="an-chip sm active" type="button" data-pr="7">7 kun</button>
+          <button class="an-chip sm" type="button" data-pr="30">30 kun</button>
+          <button class="an-chip sm" type="button" data-pr="90">90 kun</button>
+        </div>
+      </div>
+        <div class="an-card">
+          <div class="sub">CTR &mdash; tashrifchilarning necha foizi shu tugmani bosgan</div>
+          <div id="anClicks"></div>
+        </div>
+      </section>
+      <section class="an-sec" data-tab="maqsad">
+        <div class="an-sechead">
+          <h2 class="an-q">Qaysi yo'ldan yurishdi?</h2>
+          <div class="an-secfilter" data-sec="path">
+            <button class="an-chip sm" type="button" data-pr="today">Bugun</button>
+            <button class="an-chip sm active" type="button" data-pr="7">7 kun</button>
+            <button class="an-chip sm" type="button" data-pr="30">30 kun</button>
+            <button class="an-chip sm" type="button" data-pr="90">90 kun</button>
+          </div>
+        </div>
+        <div class="an-card">
+          <div class="sub" id="anPathSub"></div>
+          <div id="anPath"></div>
+        </div>
+      </section>
+      <section class="an-sec" data-tab="batafsil">
+        <div class="an-sechead">
+          <h2 class="an-q">Qachon kelishadi?</h2>
+          <div class="an-secfilter" data-sec="when">
+            <button class="an-chip sm" type="button" data-pr="today">Bugun</button>
+            <button class="an-chip sm active" type="button" data-pr="7">7 kun</button>
+            <button class="an-chip sm" type="button" data-pr="30">30 kun</button>
+            <button class="an-chip sm" type="button" data-pr="90">90 kun</button>
+          </div>
+        </div>
+        <div class="an-card">
+          <div class="sub">Hafta kuni va soat bo'yicha tashriflar &mdash; rang qanchalik to'q bo'lsa, shuncha gavjum</div>
+          <div id="anHeat"></div>
+        </div>
+      </section>
+      <section class="an-sec" data-tab="batafsil">
+        <div class="an-sechead">
+          <h2 class="an-q">Oxirgi mehmonlar kimlar?</h2>
+          <div class="an-secfilter" data-sec="who">
+            <button class="an-chip sm" type="button" data-pr="today">Bugun</button>
+            <button class="an-chip sm active" type="button" data-pr="7">7 kun</button>
+            <button class="an-chip sm" type="button" data-pr="30">30 kun</button>
+            <button class="an-chip sm" type="button" data-pr="90">90 kun</button>
+          </div>
+        </div>
+        <div class="an-card">
+          <div class="sub">Oxirgi 40 ta tashrif &mdash; qayerdan kelgani, nimada ochgani va qancha vaqt qolgani</div>
+          <div id="anVisitors"></div>
+        </div>
+      </section>
+      <section class="an-sec" data-tab="batafsil">
+        <div class="an-sechead">
+          <h2 class="an-q">Nimada ochishyapti?</h2>
+          <div class="an-secfilter" data-sec="how">
+            <button class="an-chip sm" type="button" data-pr="today">Bugun</button>
+            <button class="an-chip sm active" type="button" data-pr="7">7 kun</button>
+            <button class="an-chip sm" type="button" data-pr="30">30 kun</button>
+            <button class="an-chip sm" type="button" data-pr="90">90 kun</button>
+          </div>
+        </div>
+        <div class="an-two">
+          <div class="an-card">
+            <h3>Brauzer va ilovalar</h3>
+            <div class="sub">Instagram yoki Telegram ichidagi brauzer ham alohida ko'rsatiladi</div>
+            <div id="anBrowsers"></div>
+          </div>
+          <div class="an-card">
+            <h3>Operatsion tizim</h3>
+            <div class="sub">Android, iOS, Windows va boshqalar</div>
+            <div id="anOs"></div>
+          </div>
+        </div>
+      </section>
+      <section class="an-sec" data-tab="batafsil">
+        <div class="an-sechead">
+        <h2 class="an-q">Saytni qanday ko'rishyapti?</h2>
+        <div class="an-secfilter" data-sec="view">
+          <button class="an-chip sm" type="button" data-pr="today">Bugun</button>
+          <button class="an-chip sm active" type="button" data-pr="7">7 kun</button>
+          <button class="an-chip sm" type="button" data-pr="30">30 kun</button>
+          <button class="an-chip sm" type="button" data-pr="90">90 kun</button>
+        </div>
+      </div>
+        <div class="an-two">
+          <div class="an-card">
+            <h3>Sahifa o'qilishi</h3>
+            <div class="sub">Tashrifchilar sahifaning necha foizigacha tushgan</div>
+            <div id="anScroll"></div>
+          </div>
+          <div class="an-card">
+            <h3>Qurilmalar</h3>
+            <div class="sub">Tashriflar bo'yicha taqsimot</div>
+            <div id="anDevices"></div>
+            <h3 style="margin-top:24px">Lidlar qaysi qurilmadan</h3>
+            <div class="sub">Barcha lidlar bo'yicha, boshidan beri</div>
+            <div id="anLeadDevices"></div>
+          </div>
+        </div>
+      </section>
+      <section class="an-sec" data-tab="batafsil">
+        <div class="an-sechead">
+          <h2 class="an-q">Qaysi davlatdan kirishyapti?</h2>
+          <div class="an-secfilter" data-sec="where">
+            <button class="an-chip sm" type="button" data-pr="today">Bugun</button>
+            <button class="an-chip sm active" type="button" data-pr="7">7 kun</button>
+            <button class="an-chip sm" type="button" data-pr="30">30 kun</button>
+            <button class="an-chip sm" type="button" data-pr="90">90 kun</button>
+          </div>
+        </div>
+        <div class="an-card">
+          <div class="sub">Faqat davlat kodi saqlanadi &mdash; IP manzil hech qayerda yozilmaydi</div>
+          <div id="anGeo"></div>
+        </div>
+      </section>
+      <section class="an-sec" data-tab="batafsil">
+        <div class="an-sechead">
+          <h2 class="an-q">Sayt qanchalik tez ishlayapti?</h2>
+          <div class="an-secfilter" data-sec="speed">
+            <button class="an-chip sm" type="button" data-pr="today">Bugun</button>
+            <button class="an-chip sm active" type="button" data-pr="7">7 kun</button>
+            <button class="an-chip sm" type="button" data-pr="30">30 kun</button>
+            <button class="an-chip sm" type="button" data-pr="90">90 kun</button>
+          </div>
+        </div>
+        <div class="an-card">
+          <div class="sub" id="anSpeedSub"></div>
+          <div id="anSpeed"></div>
+        </div>
+      </section>
     </div>
   </main>
 </div>
@@ -199,6 +667,7 @@
 
     <div class="field"><div class="k">Telefon</div><div class="v" id="dPhone"></div></div>
     <div class="field"><div class="k">Kurs</div><div class="v" id="dCourse"></div></div>
+    <div class="field"><div class="k">Termizda yashaydimi</div><div class="v" id="dTermiz"></div></div>
     <div class="field"><div class="k">Manba</div><div class="v" id="dSource"></div></div>
 
     <div class="field">
@@ -243,8 +712,8 @@
 <script>
 (function(){
   'use strict';
-  var SB_URL  = 'https://evppaopldyrwywdcsbdg.supabase.co';
-  var SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV2cHBhb3BsZHlyd3l3ZGNzYmRnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg1NzI2NjYsImV4cCI6MjEwNDE0ODY2Nn0.sSeCG54kgo5-AyaafpdksW8Fzg71gdnvRqfAu0z7mPA';
+  var SB_URL  = 'https://vgdqtwnmkalclztlrfpy.supabase.co';
+  var SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZnZHF0d25ta2FsY2x6dGxyZnB5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMDc1NDgsImV4cCI6MjExMTg4MzU0OH0.gsk2dGST3fpqs6Wv3YsRJnFh_AArXI6zHa3Vd5yA-cQ';
   var sb = window.supabase.createClient(SB_URL, SB_ANON, { auth:{ persistSession:true, autoRefreshToken:true } });
 
   var $ = function(s,r){return (r||document).querySelector(s);};
@@ -470,6 +939,7 @@
           + '<td class="nm">'+esc(l.name||'—')+'</td>'
           + '<td class="ph">'+esc(l.phone||'—')+'</td>'
           + '<td class="hide-sm muted">'+esc(l.course||'—')+'</td>'
+          + '<td class="hide-sm muted">'+esc(l.in_termiz||'—')+'</td>'
           + '<td class="hide-sm muted">'+fmtDate(l.created_at)+'</td>'
           + '<td>'+badge(l.stage)+'</td>'
           + '<td class="hide-sm muted">'+esc(l.source||'—')+'</td>'
@@ -492,6 +962,7 @@
     $('#dWhen').textContent = fmtDate(lead.created_at);
     $('#dPhone').textContent = lead.phone || '—';
     $('#dCourse').textContent = lead.course || '—';
+    $('#dTermiz').textContent = lead.in_termiz || '—';
     $('#dSource').textContent = lead.source || '—';
     $('#dCall').href = telHref(lead.phone);
     $('#dTg').href = tgHref(lead.phone);
@@ -546,7 +1017,9 @@
     var v=this.value; clearTimeout(searchTimer);
     searchTimer=setTimeout(function(){ searchQ=v; render(); }, 160);
   });
-  $('#refreshBtn').addEventListener('click', loadLeads);
+  $('#refreshBtn').addEventListener('click', function(){
+    if (!$('#analyticsView').classList.contains('hidden')) anLoad(); else loadLeads();
+  });
 
   $('#exportBtn').addEventListener('click', function(){
     var q = searchQ.trim().toLowerCase();
@@ -555,11 +1028,11 @@
       if(q){ var hay=((l.name||'')+' '+(l.phone||'')).toLowerCase(); if(hay.indexOf(q)<0) return false; }
       return true;
     });
-    var head = ['Sana','Ism','Telefon','Kurs','Bosqich','Manba','Izoh'];
+    var head = ['Sana','Ism','Telefon','Kurs','Termizda','Bosqich','Manba','Izoh'];
     var cell = function(v){ v=(v==null?'':String(v)); return '"'+v.replace(/"/g,'""')+'"'; };
     var lines = [head.map(cell).join(',')];
     list.forEach(function(l){
-      lines.push([ fmtDate(l.created_at), l.name, l.phone, l.course, (stageMap[l.stage]||{}).label||l.stage, l.source, l.note ].map(cell).join(','));
+      lines.push([ fmtDate(l.created_at), l.name, l.phone, l.course, l.in_termiz, (stageMap[l.stage]||{}).label||l.stage, l.source, l.note ].map(cell).join(','));
     });
     var blob = new Blob(['﻿'+lines.join('\r\n')], { type:'text/csv;charset=utf-8;' });
     var a = document.createElement('a'); a.href=URL.createObjectURL(blob);
@@ -569,6 +1042,1022 @@
 
   // auto-refresh every 45s when tab visible
   setInterval(function(){ if(!document.hidden && !appView.classList.contains('hidden')) loadLeads(); }, 45000);
+
+  /* ================= ANALYTICS ================= */
+  var AN = { preset:'7', custom:null, data:null, loaded:false, cache:{}, sec:{}, dcache:{}, dsec:{}, src:null };
+  var AN_SECS = ['main','sources','funnel','clicks','view'];
+  var AN_MON = ['yan','fev','mar','apr','may','iyn','iyl','avg','sen','okt','noy','dek'];
+
+  function anDay(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function anRangeOf(preset, custom){
+    if (custom) return custom;
+    var now = new Date();
+    var to = anDay(now); to.setDate(to.getDate()+1);
+    var from = anDay(now);
+    if (preset !== 'today') from.setDate(from.getDate() - (parseInt(preset,10)-1));
+    return { from:from, to:to };
+  }
+  function anRange(){ return anRangeOf(AN.preset, AN.custom); }
+  /* one request per distinct range, shared by every section that asks for it */
+  function anFetch(range){
+    var key = range.from.toISOString() + '|' + range.to.toISOString();
+    if (!AN.cache[key]){
+      AN.cache[key] = sb.rpc('jk_analytics', { p_from: range.from.toISOString(), p_to: range.to.toISOString() })
+        .then(function(res){ if (res.error) throw res.error; return res.data; });
+    }
+    return AN.cache[key];
+  }
+  function anISO(d){
+    return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  }
+  function anNum(n){ return String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g,' '); }
+  function anPct(v){ return (v==null || v==='') ? '0%' : (Math.round(Number(v)*10)/10)+'%'; }
+  function anSecs(v){
+    var x = Math.round(Number(v)||0);
+    if (x < 60) return x+' s';
+    var m = Math.floor(x/60), r = x%60;
+    return m+'m '+('0'+r).slice(-2)+'s';
+  }
+  function anDate(iso){
+    var q = String(iso).split('-');
+    return parseInt(q[2],10)+' '+AN_MON[parseInt(q[1],10)-1];
+  }
+  function anDelta(cur, prev, invert){
+    cur = Number(cur)||0; prev = Number(prev)||0;
+    if (!prev) return { cls:'flat', txt: cur ? 'yangi' : '\u2014' };
+    var d = (cur-prev)/prev*100, r = Math.round(Math.abs(d));
+    if (!r) return { cls:'flat', txt:'0%' };
+    var up = d > 0, good = invert ? !up : up;
+    return { cls: good?'up':'down', txt:(up?'\u25B2 ':'\u25BC ')+r+'%' };
+  }
+
+  function anKpis(k, days){
+    k = k || {}; var p = k.prev || {};
+    var avg  = days ? Math.round((Number(k.leads)||0)/days*10)/10 : 0;
+    var pavg = days ? Math.round((Number(p.leads)||0)/days*10)/10 : 0;
+    var sess = Number(k.sessions)||0, lead = Number(k.leads)||0, attr = Number(k.leads_attr)||0;
+    /* colour groups the cards by meaning: traffic = blue, leads = orange, quality = green, behaviour = violet */
+    var cards = [
+      { l:'Tashriflar',              v:anNum(k.sessions),   d:anDelta(k.sessions,p.sessions),           c:'#1F92FC' },
+      { l:'Lidlar',                  v:anNum(k.leads),      d:anDelta(k.leads,p.leads),                 c:'#eb6834',
+        s:(lead > attr ? 'shundan ' + anNum(attr) + ' tasi kuzatilgan tashrifdan' : '') },
+      { l:"Kunlik o\'rtacha lid",     v:String(avg),         d:anDelta(avg,pavg),                        c:'#eb6834' },
+      { l:'Konversiya',              v:anPct(k.conversion), d:anDelta(k.conversion,p.conversion),       c:'#1baf7a',
+        s:anNum(sess) + ' tashrifdan ' + anNum(attr) + ' tasi lid bo\'ldi' },
+      { l:'Noyob tashrifchi',        v:anNum(k.visitors),   d:anDelta(k.visitors,p.visitors),           c:'#1F92FC' },
+      { l:"Sahifa ko\'rish",          v:anNum(k.pageviews),  d:anDelta(k.pageviews,p.pageviews),         c:'#1F92FC' },
+      { l:"Faol vaqt (o\'rtacha)",    v:anSecs(k.engagement),d:anDelta(k.engagement,p.engagement),       c:'#6250d6' },
+      { l:'Formani tashlab ketish',  v:anPct(k.abandonment),d:anDelta(k.abandonment,p.abandonment,true),c:'#6250d6' }
+    ];
+    $('#anKpis').innerHTML = cards.map(function(c){
+      return '<div class="kpi" style="--kc:'+c.c+'"><div class="l">'+c.l+'</div>'
+           + '<div class="n">'+c.v+'</div><div class="d '+c.d.cls+'">'+c.d.txt+'</div>'
+           + (c.s ? '<div class="s">'+c.s+'</div>' : '') + '</div>';
+    }).join('');
+    $('#anKpiSub').innerHTML = 'Foizlar oldingi shuncha kunlik davr bilan solishtirilgan. '
+      + "Qolgan ko\'rsatkichlarni ko\'rish uchun kartalarni o\'ngga suring.";
+    $('#anKpis').scrollLeft = 0;
+    kpiNavState();
+  }
+
+
+
+
+  /* Two stacked panels sharing one x axis (never two y scales on one plot).
+     Every date carries a dot; the hovered one lights up with a soft halo. */
+  function anTrend(host, rows){
+    host.innerHTML = '';
+    if (!rows || !rows.length){ host.innerHTML = '<div class="an-empty">Ma\'lumot yo\'q</div>'; return; }
+    var W = Math.max(300, host.clientWidth || 600);
+    var panels = [ {k:'sessions', t:'Tashriflar', c:'#1F92FC'}, {k:'leads', t:'Lidlar', c:'#eb6834'} ];
+    var m = { l:44, r:14, t:22, b:26 }, ph = 96, gap = 36, n = rows.length;
+    var H = m.t + panels.length*ph + (panels.length-1)*gap + m.b;
+    var iw = W - m.l - m.r;
+    var showDots = n <= 31 && (iw / Math.max(1, n-1)) >= 14;   /* skip dots when days are packed tight */
+    function xAt(i){ return n===1 ? m.l+iw/2 : m.l + i*(iw/(n-1)); }
+
+    var out = ['<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" style="display:block">'];
+    var series = [];
+    panels.forEach(function(p, pi){
+      var top = m.t + pi*(ph+gap), max = 0;
+      rows.forEach(function(r){ var v = Number(r[p.k])||0; if (v>max) max = v; });
+      var sc = max || 1;
+      var ys = rows.map(function(r){ return top + ph - (Number(r[p.k])||0)/sc*ph; });
+      series.push({ c:p.c, ys:ys });
+      out.push('<text x="'+m.l+'" y="'+(top-8)+'" font-size="12" font-weight="700" fill="#53617a">'+p.t+'</text>');
+      [0,max].forEach(function(v){
+        var y = top + ph - v/sc*ph;
+        out.push('<line x1="'+m.l+'" y1="'+y+'" x2="'+(W-m.r)+'" y2="'+y+'" stroke="#eef3fa"/>');
+        out.push('<text x="'+(m.l-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="10.5" fill="#9aa7bd">'+v+'</text>');
+      });
+      var pts = rows.map(function(r,i){ return xAt(i).toFixed(1)+','+ys[i].toFixed(1); });
+      out.push('<path class="an-area" d="M'+xAt(0).toFixed(1)+','+(top+ph)+' L'+pts.join(' L')+' L'+xAt(n-1).toFixed(1)+','+(top+ph)+' Z" fill="'+p.c+'"/>');
+      out.push('<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+p.c+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>');
+      if (showDots){
+        rows.forEach(function(r,i){
+          out.push('<circle class="an-dot" cx="'+xAt(i).toFixed(1)+'" cy="'+ys[i].toFixed(1)+'" r="3.5" fill="#fff" stroke="'+p.c+'" stroke-width="2"/>');
+        });
+      }
+      out.push('<circle class="an-halo" r="11" fill="'+p.c+'" opacity="0"/>');
+      out.push('<circle class="an-act"  r="5"  fill="'+p.c+'" stroke="#fff" stroke-width="2.5" opacity="0"/>');
+    });
+
+    var step = Math.max(1, Math.ceil(n/6));
+    for (var i=0;i<n;i+=step){
+      out.push('<text x="'+xAt(i).toFixed(1)+'" y="'+(H-7)+'" text-anchor="middle" font-size="10.5" fill="#9aa7bd">'+anDate(rows[i].d)+'</text>');
+    }
+    out.push('<line class="anCross" x1="0" y1="'+m.t+'" x2="0" y2="'+(H-m.b)+'" stroke="#c9d8ea" stroke-dasharray="3 3" style="opacity:0"/>');
+    out.push('</svg>');
+    host.innerHTML = out.join('') + '<div class="tip"></div>';
+
+    /* Draw each line on, then fade the fill and the dots in behind it.
+       A forced reflow starts it even when the tab is in the background, where
+       requestAnimationFrame never fires and the chart would otherwise stay blank. */
+    (function(){
+      var lines = host.querySelectorAll('polyline');
+      var soft  = host.querySelectorAll('.an-area, .an-dot');
+      if (anSlow){
+        Array.prototype.forEach.call(soft, function(el){ el.classList.add('in'); });
+        return;
+      }
+      Array.prototype.forEach.call(lines, function(ln){
+        var len = ln.getTotalLength ? ln.getTotalLength() : 0;
+        if (!len) return;
+        ln.style.transition = 'none';
+        ln.style.strokeDasharray = len;
+        ln.style.strokeDashoffset = len;
+      });
+      host.offsetHeight;
+      Array.prototype.forEach.call(lines, function(ln, i){
+        if (!ln.style.strokeDasharray) return;
+        ln.style.transition = 'stroke-dashoffset .95s ease-out ' + (i*140) + 'ms';
+        ln.style.strokeDashoffset = '0';
+      });
+      Array.prototype.forEach.call(soft, function(el){ el.classList.add('in'); });
+    })();
+
+    var svg   = host.querySelector('svg'),
+        cross = host.querySelector('.anCross'),
+        tip   = host.querySelector('.tip'),
+        halos = host.querySelectorAll('.an-halo'),
+        acts  = host.querySelectorAll('.an-act');
+
+    function at(clientX, clientY){
+      var box = svg.getBoundingClientRect();
+      var i = n===1 ? 0 : Math.round(((clientX - box.left) - m.l) / (iw/(n-1)));
+      i = Math.max(0, Math.min(n-1, i));
+      var px = xAt(i);
+      cross.setAttribute('x1', px); cross.setAttribute('x2', px); cross.style.opacity = '1';
+      for (var pi=0; pi<series.length; pi++){
+        var y = series[pi].ys[i];
+        halos[pi].setAttribute('cx', px); halos[pi].setAttribute('cy', y); halos[pi].style.opacity = '.22';
+        acts[pi].setAttribute('cx', px);  acts[pi].setAttribute('cy', y);  acts[pi].style.opacity  = '1';
+      }
+      tip.innerHTML = '<b>'+anDate(rows[i].d)+'</b><br>Tashrif: '+anNum(rows[i].sessions)
+                    + '<br>Lid: '+anNum(rows[i].leads)+'<br>Ko\'rish: '+anNum(rows[i].pageviews);
+      tip.style.opacity = '1';
+      /* beside the crosshair, never on top of the lit dots */
+      var tw = tip.offsetWidth, th = tip.offsetHeight;
+      var left = px + 16;
+      if (left + tw > W) left = px - tw - 16;
+      tip.style.left = Math.max(2, Math.min(W - tw - 2, left)) + 'px';
+      var cy = (clientY == null ? m.t : clientY - box.top);
+      tip.style.top = Math.max(2, Math.min(H - th - 2, cy - th/2)) + 'px';
+    }
+    function off(){
+      cross.style.opacity = '0'; tip.style.opacity = '0';
+      for (var pi=0; pi<halos.length; pi++){ halos[pi].style.opacity = '0'; acts[pi].style.opacity = '0'; }
+    }
+    svg.addEventListener('mousemove', function(ev){ at(ev.clientX, ev.clientY); });
+    svg.addEventListener('mouseleave', off);
+    svg.addEventListener('touchstart', function(ev){ if(ev.touches[0]) at(ev.touches[0].clientX, ev.touches[0].clientY); }, {passive:true});
+    svg.addEventListener('touchmove',  function(ev){ if(ev.touches[0]) at(ev.touches[0].clientX, ev.touches[0].clientY); }, {passive:true});
+    svg.addEventListener('touchend', off);
+  }
+
+  function anFunnel(host, steps, kpi){
+    if (!steps || !steps.length){ host.innerHTML='<div class="an-empty">Ma\'lumot yo\'q</div>'; return; }
+    var gap = (Number(kpi && kpi.leads)||0) - (Number(kpi && kpi.leads_attr)||0);
+    var note = '';
+    if (gap > 0)
+      note += '<p class="an-note" style="margin:18px 0 0">Yana <b>'+anNum(gap)+'</b> ta lid bor, lekin ular qaysi tashrifdan kelgani noma\'lum '
+            + '(kuzatuv yoqilgunga qadar kelgan yoki brauzer kuzatuvni bloklagan). Konversiya faqat kuzatilgan tashriflardan hisoblanadi.</p>';
+    var max = 0; steps.forEach(function(s){ var v=Number(s.n)||0; if(v>max) max=v; });
+    /* one flow, one hue — only the final step (a real lead) is set apart */
+    var last = steps.length - 1;
+    host.innerHTML = '<div class="bars">' + steps.map(function(s,i){
+      var v = Number(s.n)||0, w = max ? Math.max(2, v/max*100) : 2;
+      var prev = i ? (Number(steps[i-1].n)||0) : 0;
+      var keep = (i && prev) ? ' <span style="color:var(--muted);font-weight:600">('+Math.round(v/prev*100)+'%)</span>' : '';
+      return '<div class="bar-row"><div class="lab">'+esc(s.step)+'</div>'
+           + '<div class="bar-track"><div class="bar-fill" data-w="'+w+'%" style="background:'+(i===last?'#eb6834':'#1F92FC')+'"></div></div>'
+           + '<div class="val">'+anNum(v)+keep+'</div></div>';
+    }).join('') + '</div>' + note;
+    anGrow(host);
+  }
+
+  function anSources(host, list){
+    if (!list || !list.length){ host.innerHTML='<div class="an-empty">Ma\'lumot yo\'q</div>'; return; }
+    var max = 0; list.forEach(function(x){ var v=Number(x.sessions)||0; if(v>max) max=v; });
+    host.innerHTML = '<div class="an-xscroll"><table class="an-table"><thead><tr><th>Manba</th>'
+      + '<th style="text-align:right">Tashrif</th><th style="text-align:right">Lid</th><th style="text-align:right">Konv.</th>'
+      + '</tr></thead><tbody>'
+      + list.map(function(x){
+          var ss = Number(x.sessions)||0, ld = Number(x.leads)||0;
+          var w = max ? Math.max(3, ss/max*100) : 3;
+          var cv = ss ? Math.round(ld/ss*1000)/10 : 0;
+          return '<tr><td class="an-c1"><div style="font-weight:600">'+esc(x.source||'\u2014')+'</div>'
+               + '<div class="bar-track" style="height:8px;margin-top:5px"><div class="bar-fill" data-w="'+w+'%" style="background:var(--s1)"></div></div></td>'
+               + '<td style="text-align:right;font-weight:700">'+anNum(ss)+'</td>'
+               + '<td style="text-align:right;font-weight:700">'+anNum(ld)+'</td>'
+               + '<td style="text-align:right">'+cv+'%</td></tr>';
+        }).join('') + '</tbody></table></div>';
+    anGrow(host);
+  }
+
+  var anSlow = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* bars start at zero and fill like a loader, one shortly after the next */
+  function anGrow(host){
+    var fills = $$('.bar-fill', host);
+    if (!fills.length) return;
+    if (anSlow){ fills.forEach(function(f){ f.style.width = f.getAttribute('data-w'); }); return; }
+    host.offsetHeight;                      /* flush the zero width, no animation frame needed */
+    fills.forEach(function(f, i){
+      f.style.transitionDelay = Math.min(i*45, 360) + 'ms';
+      f.style.width = f.getAttribute('data-w');
+    });
+  }
+
+  function anLeadBars(host, list, key, nameMap){
+    if (!list || !list.length){ host.innerHTML='<div class="an-empty">Ma\'lumot yo\'q</div>'; return; }
+    var total = 0, max = 0;
+    list.forEach(function(x){ var v=Number(x.leads)||0; total+=v; if(v>max) max=v; });
+    host.innerHTML = '<div class="bars">' + list.map(function(x){
+      var v = Number(x.leads)||0, w = max ? Math.max(2, v/max*100) : 2;
+      var label = nameMap ? (nameMap[x[key]] || x[key]) : x[key];
+      return '<div class="bar-row"><div class="lab" title="'+esc(label||'')+'">'+esc(label||'—')+'</div>'
+           + '<div class="bar-track"><div class="bar-fill" data-w="'+w+'%" style="background:#eb6834"></div></div>'
+           + '<div class="val">'+anNum(v)+' <span style="color:var(--muted);font-weight:600">('
+           + (total?Math.round(v/total*100):0)+'%)</span></div></div>';
+    }).join('') + '</div>';
+    anGrow(host);
+  }
+
+  function anClicks(host, list){
+    if (!list || !list.length){ host.innerHTML='<div class="an-empty">Ma\'lumot yo\'q</div>'; return; }
+    var top = list.slice(0,10), max = 0;
+    top.forEach(function(x){ var v=Number(x.clicks)||0; if(v>max) max=v; });
+    host.innerHTML = '<div class="an-xscroll"><table class="an-table"><thead><tr><th>Tugma</th>'
+      + '<th style="text-align:right">Bosilgan</th><th style="text-align:right">Tashrifchi</th><th style="text-align:right">CTR</th>'
+      + '</tr></thead><tbody>'
+      + top.map(function(x){
+          var w = max ? Math.max(3, (Number(x.clicks)||0)/max*100) : 3;
+          return '<tr><td class="an-c1"><div style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="'+esc(x.name||'')+'">'+esc(x.name||'\u2014')+'</div>'
+               + '<div class="bar-track" style="height:8px;margin-top:5px"><div class="bar-fill" data-w="'+w+'%" style="background:var(--s4)"></div></div></td>'
+               + '<td style="text-align:right;font-weight:700">'+anNum(x.clicks)+'</td>'
+               + '<td style="text-align:right">'+anNum(x.sessions)+'</td>'
+               + '<td style="text-align:right;font-weight:700">'+anPct(x.ctr)+'</td></tr>';
+        }).join('') + '</tbody></table></div>';
+    anGrow(host);
+  }
+
+  function anScroll(host, list, sessions){
+    var base = Number(sessions)||0;
+    if (!base){ host.innerHTML='<div class="an-empty">Ma\'lumot yo\'q</div>'; return; }
+    var map = {}; (list||[]).forEach(function(r){ map[r.bucket] = Number(r.sessions)||0; });
+    host.innerHTML = '<div class="bars">' + [25,50,75,100].map(function(b){
+      var v = map[b]||0, pc = Math.round(v/base*100);
+      return '<div class="bar-row"><div class="lab">'+b+'% gacha</div>'
+           + '<div class="bar-track"><div class="bar-fill" data-w="'+Math.max(2,Math.min(100,pc))+'%" style="background:var(--s3)"></div></div>'
+           + '<div class="val">'+anNum(v)+' <span style="color:var(--muted);font-weight:600">('+pc+'%)</span></div></div>';
+    }).join('') + '</div>';
+    anGrow(host);
+  }
+
+  function anDevices(host, list){
+    if (!list || !list.length){ host.innerHTML='<div class="an-empty">Ma\'lumot yo\'q</div>'; return; }
+    var names = { mobile:'Telefon', desktop:'Kompyuter', tablet:'Planshet' };
+    var total = 0, max = 0;
+    list.forEach(function(x){ var v=Number(x.sessions)||0; total+=v; if(v>max) max=v; });
+    host.innerHTML = '<div class="bars">' + list.map(function(x){
+      var v = Number(x.sessions)||0, w = max ? Math.max(2, v/max*100) : 2;
+      return '<div class="bar-row"><div class="lab">'+esc(names[x.device]||x.device||'\u2014')+'</div>'
+           + '<div class="bar-track"><div class="bar-fill" data-w="'+w+'%" style="background:var(--s1)"></div></div>'
+           + '<div class="val">'+anNum(v)+' <span style="color:var(--muted);font-weight:600">('+(total?Math.round(v/total*100):0)+'%)</span></div></div>';
+    }).join('') + '</div>';
+    anGrow(host);
+  }
+
+  function anRenderSec(key, d, range){
+    if (key === 'main'){
+      anKpis(d.kpi, (d.daily && d.daily.length) || 1);
+      anTrend($('#anTrend'), d.daily);
+      var last = new Date(range.to.getTime() - 86400000);
+      $('#anTrendSub').textContent = anDate(anISO(range.from)) + ' \u2014 ' + anDate(anISO(last));
+    } else if (key === 'sources'){
+      anLeadBars($('#anLeadSources'), d.lead_sources, 'source', null);
+      anSources($('#anSources'), d.sources);
+    } else if (key === 'funnel'){
+      anFunnel($('#anFunnel'), d.funnel, d.kpi);
+    } else if (key === 'clicks'){
+      anClicks($('#anClicks'), d.clicks);
+    } else if (key === 'view'){
+      anScroll($('#anScroll'), d.scroll, d.kpi && d.kpi.sessions);
+      anDevices($('#anDevices'), d.devices);
+      anLeadBars($('#anLeadDevices'), d.lead_devices, 'device', {mobile:'Telefon',desktop:'Kompyuter',tablet:'Planshet'});
+    }
+  }
+
+  /* one section asked for its own dates */
+  function anLoadSec(key){
+    var st = AN.sec[key] || { preset:AN.preset, custom:AN.custom };
+    var range = anRangeOf(st.preset, st.custom);
+    anFetch(range).then(function(d){ anRenderSec(key, d, range); })
+                  .catch(function(e){ console.error(e); });
+  }
+
+  /* sections fade up one after another instead of all appearing at once */
+  function anReveal(){
+    var secs = $$('#analyticsView .an-sec:not([hidden])');
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      secs.forEach(function(x){ x.classList.add('in'); });
+      return;
+    }
+    secs.forEach(function(x){ x.classList.remove('in'); });
+    requestAnimationFrame(function(){
+      secs.forEach(function(x, i){ setTimeout(function(){ x.classList.add('in'); }, 60 + i*90); });
+    });
+  }
+
+
+  function anLoad(){
+    AN.sec = {};                                  /* the master filter wins again */
+    $$('.an-secfilter').forEach(function(f){
+      $$('.an-chip', f).forEach(function(c){
+        c.classList.toggle('active', !AN.custom && c.getAttribute('data-pr') === AN.preset);
+      });
+    });
+    var range = anRange();
+    anLoadD();
+    if (!AN.data) $('#anKpis').innerHTML = '<div class="an-empty" style="grid-column:1/-1">Yuklanmoqda\u2026</div>';
+    anFetch(range).then(function(d){
+      AN.data = d; AN.loaded = true;
+      AN_SECS.forEach(function(k){ anRenderSec(k, d, range); });
+      anReveal();
+    }).catch(function(e){
+      console.error(e);
+      $('#anKpis').innerHTML = '<div class="an-empty" style="grid-column:1/-1">Analitikani yuklab bo\'lmadi.</div>';
+    });
+  }
+
+
+  /* ================= ANALYTICS — DETAIL (jk_analytics_detail) ================= */
+  var AN_DSECS = ['els','ads','when','where','how','who','path','speed'];
+  var AN_DOW = ['Du','Se','Ch','Pa','Ju','Sh','Ya'];
+  var AN_CC = { UZ:'O\'zbekiston', RU:'Rossiya', KZ:'Qozog\'iston', TJ:'Tojikiston', KG:'Qirg\'iziston',
+                TM:'Turkmaniston', AF:'Afg\'oniston', TR:'Turkiya', US:'AQSh', GB:'Buyuk Britaniya',
+                DE:'Germaniya', FR:'Fransiya', IT:'Italiya', PL:'Polsha', NL:'Niderlandiya', SE:'Shvetsiya',
+                NO:'Norvegiya', FI:'Finlyandiya', ES:'Ispaniya', UA:'Ukraina', BY:'Belarus', AZ:'Ozarbayjon',
+                GE:'Gruziya', AE:'BAA', SA:'Saudiya Arabistoni', KR:'Janubiy Koreya', JP:'Yaponiya',
+                CN:'Xitoy', IN:'Hindiston', PK:'Pokiston', CA:'Kanada', AU:'Avstraliya', EG:'Misr',
+                MY:'Malayziya', TH:'Tailand', ID:'Indoneziya', IL:'Isroil', CZ:'Chexiya', LT:'Litva',
+                LV:'Latviya', EE:'Estoniya', CY:'Kipr', AT:'Avstriya', CH:'Shveytsariya', BE:'Belgiya' };
+
+  function anFlag(cc){
+    if (!/^[A-Z]{2}$/.test(cc||'')) return '🌐';
+    try { return String.fromCodePoint(0x1F1E6 + cc.charCodeAt(0) - 65, 0x1F1E6 + cc.charCodeAt(1) - 65); }
+    catch(_){ return '🌐'; }
+  }
+  function anCountry(cc){ return AN_CC[cc] || (cc && cc !== '—' ? cc : 'Noma\'lum'); }
+  function anAgo(iso){
+    var t = new Date(iso).getTime(); if (!t) return '';
+    var s = Math.max(0, Math.round((Date.now() - t)/1000));
+    if (s < 60) return 'hozirgina';
+    if (s < 3600) return Math.round(s/60) + ' daqiqa oldin';
+    if (s < 86400) return Math.round(s/3600) + ' soat oldin';
+    return Math.round(s/86400) + ' kun oldin';
+  }
+
+  /* one detail request per (range + source filter), shared by every section */
+  function anFetchD(range, src){
+    var key = range.from.toISOString() + '|' + range.to.toISOString() + '|' + (src || '');
+    if (!AN.dcache[key]){
+      AN.dcache[key] = sb.rpc('jk_analytics_detail', {
+        p_from: range.from.toISOString(), p_to: range.to.toISOString(), p_source: src || null
+      }).then(function(res){ if (res.error) throw res.error; return res.data; });
+    }
+    return AN.dcache[key];
+  }
+
+  /* ---------- manba filtri ---------- */
+  function anSrcBar(dd){
+    var host = $('#anSrcBar'); if (!host) return;
+    if (dd && dd.all_sources && dd.all_sources.length) AN.dsrcs = dd.all_sources;
+    var list = AN.dsrcs || [];
+    if (!list.length){ host.innerHTML = ''; return; }
+    host.innerHTML = '<span class="lbl">Manba:</span>'
+      + '<button class="an-chip sm' + (AN.src ? '' : ' active') + '" type="button" data-src="">Hammasi</button>'
+      + list.map(function(s){
+          return '<button class="an-chip sm' + (AN.src === s ? ' active' : '') + '" type="button" data-src="'
+               + esc(s) + '">' + esc(s) + '</button>';
+        }).join('')
+      + (AN.src ? '<button class="an-chip sm src-clear" type="button" data-src="">✕ Filtrni olib tashlash</button>' : '');
+  }
+
+  /* ================= 1. SAYTDA NIMANI BOSISHYAPTI ================= */
+  var EX = { frame:null, ready:false, els:[], sel:null, scale:1, map:null };
+
+  /* the very same key the site computes for each clickable element */
+  function exKey(el){
+    var k = el.getAttribute && el.getAttribute('data-jk');
+    if (k) return String(k).slice(0,60);
+    var sec = el.closest ? el.closest('[id]') : null;
+    var lab = (el.getAttribute('aria-label') || el.innerText || el.textContent ||
+               el.getAttribute('href') || el.tagName || '')
+              .replace(/\s+/g,' ').trim().toLowerCase()
+              .replace(/[^0-9a-zЀ-ӿ'’]+/g,'-')
+              .replace(/^-+|-+$/g,'').slice(0,46);
+    return ((sec && sec.id ? sec.id + ':' : '') + (lab || el.tagName.toLowerCase())).slice(0,60);
+  }
+  function exIndex(){
+    var doc = EX.frame && EX.frame.contentDocument;
+    if (!doc) { EX.map = null; return null; }
+    var m = {};
+    Array.prototype.slice.call(doc.querySelectorAll('a,button')).forEach(function(n){
+      var k = exKey(n); if (k && !m[k]) m[k] = n;
+    });
+    EX.map = m; return m;
+  }
+  function exBuild(){
+    var stage = $('#exStage'); if (!stage || EX.frame) return;
+    var w = stage.clientWidth || 284, h = stage.clientHeight || 600;
+    EX.scale = w / 390;
+    var f = document.createElement('iframe');
+    f.setAttribute('title', 'Sayt ko\'rinishi');
+    f.setAttribute('scrolling', 'no');
+    f.setAttribute('loading', 'lazy');
+    f.style.width = '390px';
+    f.style.height = Math.round(h / EX.scale) + 'px';
+    f.style.transform = 'scale(' + EX.scale + ')';
+    f.src = '/?jkpreview=1';                      /* preview clicks are never tracked */
+    var pins = document.createElement('div');
+    pins.className = 'ex-pins'; pins.id = 'exPins';
+    stage.appendChild(f); stage.appendChild(pins);
+    EX.frame = f;
+    f.addEventListener('load', function(){
+      EX.ready = true;
+      try {
+        f.contentWindow.addEventListener('scroll', exPins, { passive:true });
+        /* the preview is for looking at, not for using: swallow every input so
+           the page's own handlers (modal, menu, carousel) never fire */
+        ['click','mousedown','mouseup','touchstart','submit','keydown'].forEach(function(ev){
+          f.contentDocument.addEventListener(ev, function(e){
+            e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+          }, true);
+        });
+      } catch(_){}
+      setTimeout(exSync, 500);
+      setTimeout(exSync, 1600);
+    });
+    pins.addEventListener('click', function(e){
+      var b = e.target.closest('.ex-pin'); if (b) exSelect(b.getAttribute('data-el'), false);
+    });
+  }
+  function exPins(){
+    var host = $('#exPins'); if (!host || !EX.ready) return;
+    var doc = EX.frame.contentDocument; if (!doc) return;
+    if (!EX.map) exIndex();
+    var stage = $('#exStage'), H = stage.clientHeight, W = stage.clientWidth, out = [];
+    EX.els.forEach(function(e, i){
+      var n = EX.map && EX.map[e.el]; if (!n) return;
+      var r;
+      try { r = n.getBoundingClientRect(); } catch(_){ return; }
+      if (!r || (!r.width && !r.height)) return;
+      var x = (r.left + r.width/2) * EX.scale, y = (r.top + r.height/2) * EX.scale;
+      if (y < 10 || y > H - 10 || x < 0 || x > W) return;
+      out.push('<button class="ex-pin' + (EX.sel === e.el ? ' on' : '') + '" type="button" data-el="'
+             + esc(e.el) + '" title="' + esc(e.label || '') + '" style="left:' + x.toFixed(1)
+             + 'px;top:' + y.toFixed(1) + 'px">' + (i+1) + '</button>');
+    });
+    host.innerHTML = out.join('');
+  }
+  function exSelect(key, scrollList){
+    EX.sel = (EX.sel === key) ? null : key;
+    $$('#exList .ex-row').forEach(function(r){ r.classList.toggle('on', r.getAttribute('data-el') === EX.sel); });
+    if (EX.sel && EX.ready){
+      if (!EX.map) exIndex();
+      var n = EX.map && EX.map[EX.sel];
+      if (n) {
+        try {
+          var win = EX.frame.contentWindow;
+          var top = n.getBoundingClientRect().top + win.scrollY
+                  - (EX.frame.clientHeight / 2) + (n.offsetHeight / 2);
+          win.scrollTo(0, Math.max(0, top));
+        } catch(_){}
+        setTimeout(exPins, 140); setTimeout(exPins, 650);
+      }
+    } else { exPins(); }
+    exDetail();
+    if (scrollList && EX.sel){
+      var row = $('#exList .ex-row.on');
+      if (row && row.scrollIntoView) row.scrollIntoView({ block:'nearest', behavior:'smooth' });
+    }
+  }
+  function exDetail(){
+    var host = $('#exDet'); if (!host) return;
+    if (!EX.sel){ host.innerHTML = ''; return; }
+    var e = null;
+    EX.els.forEach(function(x){ if (x.el === EX.sel) e = x; });
+    if (!e){ host.innerHTML = ''; return; }
+    var cl = Number(e.s_click)||0, op = Number(e.s_open)||0, su = Number(e.s_sub)||0;
+    var conv = cl ? Math.round(su / cl * 100) : 0;
+    var mx = Math.max(cl, op, su, 1), zero = !cl;
+    var pills = [
+      { n:cl, t:'bosdi',   c:'#1F92FC' },
+      { n:op, t:'ochildi', c:'#6250d6' },
+      { n:su, t:'yubordi', c:'#eb6834' }
+    ];
+    var srcs = e.srcs || [], stot = 0;
+    srcs.forEach(function(s){ stot += Number(s.n)||0; });
+
+    host.innerHTML = '<div class="ex-det">'
+      + '<h3>' + esc(e.label || e.el)
+      + (exPlace(e.el) ? ' <span class="ex-where">' + esc(exPlace(e.el)) + '</span>' : '') + '</h3>'
+      + '<div class="sub" style="margin:6px 0 14px">'
+      + (zero ? 'Tanlangan davrda bu tugma bosilmagan'
+              : 'Oxirgi marta ' + esc(anAgo(e.last_at)) + ' bosilgan &middot; jami '
+                + anNum(e.clicks) + ' marta') + '</div>'
+      + '<div style="display:flex;align-items:baseline;gap:12px"><span class="ex-big" style="color:'
+      + (zero ? '#a7b4c6' : '#eb6834') + '">' + conv
+      + '%</span><span style="font-size:16px;color:var(--muted);font-weight:600">bosganlar formani yubordi</span></div>'
+      + '<div class="ex-pills">' + pills.map(function(p){
+          return '<div class="ex-pill" data-w="' + Math.max(16, p.n/mx*100) + '%" style="background:'
+               + p.c + '">' + anNum(p.n) + ' <small>' + p.t + '</small></div>';
+        }).join('') + '</div>'
+      + (srcs.length ? '<h3 style="margin-top:24px;font-size:15.5px">Bosganlar qayerdan kelgan</h3>'
+          + '<div class="bars" style="margin-top:12px">' + srcs.slice(0,6).map(function(s){
+              var v = Number(s.n)||0;
+              return '<div class="bar-row"><div class="lab">' + esc(s.source) + '</div>'
+                   + '<div class="bar-track"><div class="bar-fill" data-w="' + (stot ? Math.max(3, v/stot*100) : 3)
+                   + '%" style="background:var(--s4)"></div></div>'
+                   + '<div class="val">' + anNum(v) + '</div></div>';
+            }).join('') + '</div>' : '')
+      + '</div>';
+    anGrow(host);
+    var ps = $$('.ex-pill', host);
+    host.offsetHeight;
+    ps.forEach(function(p, i){
+      p.style.transitionDelay = (i*90) + 'ms';
+      p.style.width = p.getAttribute('data-w');
+    });
+  }
+  var EX_PLACE = { 'cta-yuqori':'Yuqori panel', 'cta-menyu':'Mobil menyu', 'cta-hero':'Bosh ekran',
+    'eshik-davomi':'Sehrli eshik', 'cta-banner':'Yashil banner', 'cta-natijalar':"Natijalar bo'limi",
+    'cta-ariza':"Ariza bo'limi", 'cta-futer':'Pastki qism' };
+  function exPlace(k){
+    if (EX_PLACE[k]) return EX_PLACE[k];
+    var m = /^cta-(kurs|dastur|xizmat|tarif)-(\d+)$/.exec(k || '');
+    if (!m) return '';
+    return ({ kurs:'Kurs kartasi', dastur:'Dastur', xizmat:'Xizmat kartasi', tarif:'Tarif' })[m[1]] + ' ' + m[2];
+  }
+  function exLabel(n){
+    var t = (n.getAttribute('aria-label') || n.innerText || n.textContent || '').replace(/\s+/g,' ').trim();
+    if (!t) t = n.getAttribute('href') || n.tagName.toLowerCase();
+    return t.length > 46 ? t.slice(0,45) + '\u2026' : t;
+  }
+  /* the list is every call-to-action that exists on the page right now, merged
+     with whatever has been measured — untouched buttons simply show zero */
+  function exSync(){
+    var doc = EX.frame && EX.frame.contentDocument;
+    var list = [], seen = {};
+    if (doc){
+      Array.prototype.slice.call(doc.querySelectorAll('[data-jk]')).forEach(function(n){
+        var k = n.getAttribute('data-jk');
+        if (!k || seen[k]) return;
+        seen[k] = 1; list.push({ el:k, label:exLabel(n) });
+      });
+    }
+    (EX.raw || []).forEach(function(e){
+      if (seen[e.el]) return;
+      seen[e.el] = 1; list.push({ el:e.el, label:e.label || e.el });
+    });
+    EX.els = list.map(function(x){
+      var st = EX.stats[x.el] || {};
+      return { el:x.el, label:st.label || x.label,
+               clicks:Number(st.clicks)||0, s_click:Number(st.s_click)||0,
+               s_open:Number(st.s_open)||0, s_sub:Number(st.s_sub)||0,
+               last_at:st.last_at || null, srcs:st.srcs || [] };
+    }).sort(function(a,b){ return (b.s_click - a.s_click) || (b.clicks - a.clicks); }).slice(0, 22);
+    exIndex(); exRenderList(); exPins(); exDetail();
+  }
+  function exRenderList(){
+    var host = $('#exList'); if (!host) return;
+    if (!EX.els.length){
+      host.innerHTML = '<div class="an-empty">Sayt ko\'rinishi yuklanmoqda\u2026</div>';
+      return;
+    }
+    var mx = 0;
+    EX.els.forEach(function(e){ if (e.s_click > mx) mx = e.s_click; });
+    host.innerHTML = EX.els.map(function(e, i){
+      var cl = e.s_click, op = e.s_open, su = e.s_sub, zero = !cl;
+      var right = su ? { n:su, t:'kishi yubordi' }
+                : op ? { n:op, t:'kishi ochdi' }
+                     : { n:cl, t:'kishi bosdi' };
+      var flow = zero ? 'Hali bosilmagan'
+               : anNum(cl) + ' bosdi'
+                 + (op ? ' \u2192 ' + anNum(op) + ' ochildi' : '')
+                 + (su ? ' \u2192 ' + anNum(su) + ' yubordi' : '');
+      return '<button class="ex-row' + (zero ? ' zero' : '') + (EX.sel === e.el ? ' on' : '')
+           + '" type="button" data-el="' + esc(e.el) + '">'
+           + '<span class="ex-num">' + (i+1) + '</span>'
+           + '<span><span class="ex-name">' + esc(e.label || e.el)
+           + (exPlace(e.el) ? ' <span class="ex-where">' + esc(exPlace(e.el)) + '</span>' : '') + '</span>'
+           + '<span class="ex-flow">' + flow + '</span>'
+           + '<span class="ex-mini"><i data-w="' + (mx ? Math.max(0, cl/mx*100) : 0) + '%"></i></span></span>'
+           + '<span class="ex-right"><b>' + anNum(right.n) + '</b><span>' + right.t + '</span></span>'
+           + '</button>';
+    }).join('');
+    host.offsetHeight;
+    $$('.ex-mini i', host).forEach(function(b, i){
+      b.style.transitionDelay = Math.min(i*45, 320) + 'ms';
+      b.style.width = b.getAttribute('data-w');
+    });
+  }
+  function anElements(dd){
+    EX.raw = (dd && dd.elements) || [];
+    EX.stats = {};
+    EX.raw.forEach(function(e){ EX.stats[e.el] = e; });
+    exBuild();                       /* the live phone is always on screen */
+    exSync();
+  }
+
+  /* ================= 2. REKLAMA ================= */
+  function anAds(dd){
+    var paid = (dd && dd.paid) || [], camps = (dd && dd.campaigns) || [];
+    var names = { paid:'Pullik reklama', free:'Ijtimoiy tarmoq (bepul)', direct:'To\'g\'ridan-to\'g\'ri' };
+    var cols  = { paid:'#eb6834', free:'#1F92FC', direct:'#8aa0bd' };
+    var tot = 0, pd = 0;
+    paid.forEach(function(x){ tot += Number(x.sessions)||0; if (x.kind==='paid') pd = Number(x.sessions)||0; });
+
+    $('#anAdsSub').innerHTML = tot
+      ? 'Tashriflarning <b>' + Math.round(pd/tot*100) + '%</b> pullik reklamadan keldi'
+      : 'Bu davrda tashrif qayd etilmagan';
+
+    var host = $('#anAdsSplit');
+    if (!paid.length){ host.innerHTML = '<div class="an-empty">Ma\'lumot yo\'q</div>'; }
+    else {
+      host.innerHTML = '<div class="bars">' + paid.slice().sort(function(a,b){ return b.sessions - a.sessions; })
+        .map(function(x){
+          var v = Number(x.sessions)||0, l = Number(x.leads)||0;
+          return '<div class="bar-row"><div class="lab">' + esc(names[x.kind] || x.kind) + '</div>'
+               + '<div class="bar-track"><div class="bar-fill" data-w="' + (tot ? Math.max(3, v/tot*100) : 3)
+               + '%" style="background:' + (cols[x.kind]||'#8aa0bd') + '"></div></div>'
+               + '<div class="val">' + anNum(v) + ' <span style="color:var(--muted);font-weight:600">('
+               + (tot ? Math.round(v/tot*100) : 0) + '% &middot; ' + anNum(l) + ' lid)</span></div></div>';
+        }).join('') + '</div>';
+      anGrow(host);
+    }
+
+    var ch = $('#anAdsCamp'), mx = 0, best = null;
+    camps.forEach(function(c){ var v = Number(c.sessions)||0; if (v > mx) mx = v; });
+    camps.forEach(function(c){ if (!best || (Number(c.leads)||0) > (Number(best.leads)||0)) best = c; });
+    $('#anAdsTop').innerHTML = best
+      ? 'Eng ko\'p lid <b>' + esc(best.camp) + '</b> e\'lonidan keldi: <b>' + anNum(best.leads)
+        + ' ta</b> (' + anNum(best.sessions) + ' tashrifdan)'
+      : 'Reklama belgilari (utm_campaign) bilan kelgan tashrif topilmadi';
+    if (!camps.length){ ch.innerHTML = '<div class="an-empty">Ma\'lumot yo\'q</div>'; return; }
+    ch.innerHTML = '<div class="an-xscroll"><table class="an-table"><thead><tr><th>E\'lon</th>'
+      + '<th style="text-align:right">Tashrif</th><th style="text-align:right">Lid</th>'
+      + '<th style="text-align:right">Konversiya</th></tr></thead><tbody>'
+      + camps.slice(0,12).map(function(c){
+          var v = Number(c.sessions)||0, l = Number(c.leads)||0;
+          return '<tr><td class="an-c1"><div style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="'
+               + esc(c.camp) + '">' + esc(c.camp) + '</div>'
+               + '<div class="bar-track" style="height:8px;margin-top:5px"><div class="bar-fill" data-w="'
+               + (mx ? Math.max(3, v/mx*100) : 3) + '%" style="background:var(--s2)"></div></div></td>'
+               + '<td style="text-align:right;font-weight:700">' + anNum(v) + '</td>'
+               + '<td style="text-align:right;font-weight:700">' + anNum(l) + '</td>'
+               + '<td style="text-align:right">' + (v ? Math.round(l/v*1000)/10 : 0) + '%</td></tr>';
+        }).join('') + '</tbody></table></div>';
+    anGrow(ch);
+  }
+
+  /* ================= 3. QACHON KELISHADI (heatmap) ================= */
+  function anHeat(dd){
+    var rows = (dd && dd.hours) || [], host = $('#anHeat');
+    if (!rows.length){ host.innerHTML = '<div class="an-empty">Ma\'lumot yo\'q</div>'; return; }
+    var g = {}, mx = 0, top = null;
+    rows.forEach(function(r){
+      var k = r.dow + ':' + r.h, v = Number(r.n)||0;
+      g[k] = (g[k]||0) + v;
+      if (g[k] > mx){ mx = g[k]; top = r; }
+    });
+    var out = ['<div class="hm-top">Eng gavjum: ' + AN_DOW[(top.dow||1)-1] + ', '
+             + ('0'+top.h).slice(-2) + ':00 &middot; ' + anNum(mx) + ' tashrif</div>'];
+    for (var d = 1; d <= 7; d++){
+      var cells = [];
+      for (var h = 0; h < 24; h++){
+        var v = g[d + ':' + h] || 0, a = mx ? v / mx : 0;
+        var bg = v ? 'rgba(31,146,252,' + (0.12 + a*0.82).toFixed(2) + ')' : '#f1f5fa';
+        cells.push('<div class="hm-c" style="background:' + bg + '" title="' + AN_DOW[d-1] + ' '
+                 + ('0'+h).slice(-2) + ':00 — ' + v + ' tashrif"></div>');
+      }
+      out.push('<div class="hm"><div class="hm-d">' + AN_DOW[d-1] + '</div><div class="hm-grid">'
+             + cells.join('') + '</div></div>');
+    }
+    out.push('<div class="hm" style="margin-top:2px"><div></div><div class="hm-x">'
+           + [0,3,6,9,12,15,18,21].map(function(h){
+               return '<span style="grid-column:span 3">' + ('0'+h).slice(-2) + '</span>';
+             }).join('') + '</div></div>');
+    host.innerHTML = '<div style="display:flex;flex-direction:column;gap:3px">' + out.join('') + '</div>';
+  }
+
+  /* ================= 4. DAVLATLAR ================= */
+  function anGeo(dd){
+    var rows = (dd && dd.geo) || [], host = $('#anGeo');
+    var known = rows.filter(function(r){ return r.country && r.country !== '—'; });
+    if (!known.length){
+      host.innerHTML = '<div class="an-empty">Davlat ma\'lumoti 30-noyabrdan boshlab yig\'iladi.</div>';
+      return;
+    }
+    var tot = 0, mx = 0;
+    known.forEach(function(r){ var v = Number(r.sessions)||0; tot += v; if (v > mx) mx = v; });
+    host.innerHTML = known.slice(0,12).map(function(r){
+      var v = Number(r.sessions)||0;
+      return '<div class="geo-row"><span class="geo-f">' + anFlag(r.country) + '</span>'
+           + '<span class="geo-n">' + esc(anCountry(r.country)) + '</span>'
+           + '<span class="bar-track"><span class="bar-fill" style="display:block;background:var(--s1)" data-w="'
+           + (mx ? Math.max(3, v/mx*100) : 3) + '%"></span></span>'
+           + '<span style="font-weight:700;white-space:nowrap">' + anNum(v)
+           + ' <span style="color:var(--muted);font-weight:600">(' + (tot ? Math.round(v/tot*100) : 0)
+           + '% &middot; ' + anNum(r.leads) + ' lid)</span></span></div>';
+    }).join('');
+    anGrow(host);
+  }
+
+  /* ================= 5. BRAUZER / OS ================= */
+  function anKV(host, list, color, empty){
+    if (!list || !list.length){ host.innerHTML = '<div class="an-empty">' + empty + '</div>'; return; }
+    var tot = 0, mx = 0;
+    list.forEach(function(x){ var v = Number(x.n)||0; tot += v; if (v > mx) mx = v; });
+    host.innerHTML = '<div class="bars">' + list.slice(0,8).map(function(x){
+      var v = Number(x.n)||0;
+      return '<div class="bar-row"><div class="lab">' + esc(x.k === '—' ? 'Noma\'lum' : x.k) + '</div>'
+           + '<div class="bar-track"><div class="bar-fill" data-w="' + (mx ? Math.max(3, v/mx*100) : 3)
+           + '%" style="background:' + color + '"></div></div>'
+           + '<div class="val">' + anNum(v) + ' <span style="color:var(--muted);font-weight:600">('
+           + (tot ? Math.round(v/tot*100) : 0) + '%)</span></div></div>';
+    }).join('') + '</div>';
+    anGrow(host);
+  }
+  function anPlatform(dd){
+    var old = 'Bu ko\'rsatkich 30-noyabrdan boshlab yig\'iladi';
+    anKV($('#anBrowsers'), ((dd && dd.browsers) || []).filter(function(x){ return x.k !== '—'; }), 'var(--s4)', old);
+    anKV($('#anOs'),       ((dd && dd.os)       || []).filter(function(x){ return x.k !== '—'; }), 'var(--s3)', old);
+  }
+
+  /* ================= 6. OXIRGI MEHMONLAR ================= */
+  function anVisitors(dd){
+    var rows = (dd && dd.visitors) || [], host = $('#anVisitors');
+    if (!rows.length){ host.innerHTML = '<div class="an-empty">Ma\'lumot yo\'q</div>'; return; }
+    host.innerHTML = rows.slice(0,25).map(function(v){
+      var dots = Math.max(1, Math.min(6, Math.round((Number(v.clicks)||0)/2) + 1));
+      var d = [];
+      for (var i = 0; i < 6; i++) d.push('<i class="' + (i < dots ? 'on' : '') + '"></i>');
+      var dev = v.device === 'mobile' ? 'Telefon' : v.device === 'desktop' ? 'Kompyuter'
+              : v.device === 'tablet' ? 'Planshet' : '—';
+      var what = [dev, v.os, v.inapp || v.browser].filter(Boolean).map(esc).join(' &middot; ');
+      var paid = /-reklama/.test(v.source || '');
+      return '<div class="vz-row">'
+           + '<span class="vz-tag' + (paid ? ' paid' : '') + '">' + esc(v.source || '—') + '</span>'
+           + '<span><span style="font-weight:600;color:var(--ink)">' + what + '</span>'
+           + (v.country && v.country !== '—' ? ' <span style="margin-left:6px">' + anFlag(v.country) + '</span>' : '')
+           + (Number(v.leads) ? ' <span class="vz-tag lead" style="margin-left:8px">lid qoldirdi</span>' : '')
+           + '</span>'
+           + '<span class="vz-dots" title="' + anNum(v.clicks) + ' ta bosish">' + d.join('') + '</span>'
+           + '<span class="vz-when">' + (v.secs ? anSecs(v.secs) + ' &middot; ' : '') + anAgo(v.at) + '</span>'
+           + '</div>';
+    }).join('');
+  }
+
+  /* ================= 7. QAYSI YO'LDAN YURISHDI (sankey) ================= */
+  function anPath(dd){
+    var rows = (dd && dd.flow) || [], host = $('#anPath');
+    var tot = Number(dd && dd.sessions) || 0;
+    if (!tot){ host.innerHTML = '<div class="an-empty">Ma\'lumot yo\'q</div>'; $('#anPathSub').textContent = ''; return; }
+    var none = 0, steps = [];
+    rows.forEach(function(r){
+      if (r.el === '__none__') none += Number(r.n)||0;
+      else steps.push({ name:r.step, n:Number(r.n)||0, sub:Number(r.sub)||0 });
+    });
+    steps.sort(function(a,b){ return b.n - a.n; });
+    steps = steps.slice(0, 6);
+    $('#anPathSub').innerHTML = tot
+      ? anNum(tot) + ' tashrifdan <b>' + anNum(none) + ' tasi</b> hech narsa bosmay chiqib ketdi'
+        + ' (' + Math.round(none/tot*100) + '%)'
+      : '';
+    if (!steps.length && !none){ host.innerHTML = '<div class="an-empty">Ma\'lumot yo\'q</div>'; return; }
+
+    var nodes = steps.concat(none ? [{ name:'Hech narsa bosmadi', n:none, out:true }] : []);
+    var W = Math.max(320, host.clientWidth || 620), H = Math.max(190, nodes.length * 46 + 30);
+    var lx = 14, lw = 13, rx = W - 190, rw = 13, pad = 9;
+    var sum = 0; nodes.forEach(function(n){ sum += n.n; });
+    var scale = (H - 30 - (nodes.length-1)*pad) / (sum || 1);
+    var lh = Math.max(40, sum * scale);
+    var ly = (H - lh) / 2, cursor = ly, ry = 15, out = [];
+
+    out.push('<svg width="100%" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" style="display:block">');
+    out.push('<rect x="' + lx + '" y="' + ly + '" width="' + lw + '" height="' + lh
+           + '" rx="5" fill="#1F92FC"/>');
+    out.push('<text x="' + (lx + lw + 9) + '" y="' + (ly - 6) + '" font-size="13" font-weight="700" fill="#17233b">Bosh sahifa '
+           + anNum(tot) + '</text>');
+    nodes.forEach(function(n){
+      var th = Math.max(3, n.n * scale);
+      var c  = n.out ? '#c3cedd' : '#6250d6';
+      var y0 = cursor + th/2, y1 = ry + th/2;
+      out.push('<path d="M' + (lx+lw) + ',' + y0 + ' C' + ((lx+lw+rx)/2) + ',' + y0
+             + ' ' + ((lx+lw+rx)/2) + ',' + y1 + ' ' + rx + ',' + y1
+             + '" stroke="' + c + '" stroke-opacity=".34" stroke-width="' + th + '" fill="none"/>');
+      out.push('<rect x="' + rx + '" y="' + ry + '" width="' + rw + '" height="' + th + '" rx="4" fill="' + c + '"/>');
+      var lbl = String(n.name).length > 20 ? String(n.name).slice(0,19) + '…' : String(n.name);
+      out.push('<text x="' + (rx + rw + 8) + '" y="' + (ry + th/2 + 4.5) + '" font-size="12.5" fill="#17233b">'
+             + esc(lbl) + ' <tspan font-weight="700">' + anNum(n.n) + '</tspan></text>');
+      cursor += th + pad; ry += th + pad;
+    });
+    out.push('</svg>');
+    host.innerHTML = out.join('');
+  }
+
+  /* ================= 8. SAYT TEZLIGI (Core Web Vitals) ================= */
+  function anSpeed(dd){
+    var v = (dd && dd.vitals) || {}, host = $('#anSpeed');
+    var defs = [
+      { k:'lcp',  t:'Sahifa ochilishi',     g:2500, m:4000, f:function(x){ return (Math.round(x/100)/10) + ' s'; },
+        h:'Asosiy qismi necha soniyada ko\'rinadi' },
+      { k:'inp',  t:'Bosganda javob berishi', g:200, m:500, f:function(x){ return Math.round(x) + ' ms'; },
+        h:'Tugma bosilgandan keyin sayt qancha vaqtda javob beradi' },
+      { k:'cls',  t:'Sahifa sakrashi',      g:100,  m:250,  f:function(x){ return (Math.round(x/10)/100).toFixed(2); },
+        h:'Ochilayotganda narsalar joyidan siljiydimi' },
+      { k:'ttfb', t:'Server javobi',        g:800,  m:1800, f:function(x){ return Math.round(x) + ' ms'; },
+        h:'Server birinchi javobni qancha vaqtda beradi' }
+    ];
+    var have = defs.filter(function(d){ return v[d.k] && v[d.k].p75 != null; });
+    if (!have.length){
+      host.innerHTML = '<div class="an-empty">Tezlik o\'lchovlari 30-noyabrdan boshlab yig\'iladi. '
+        + 'Bir necha tashrifdan keyin bu yerda natija chiqadi.</div>';
+      $('#anSpeedSub').textContent = '';
+      return;
+    }
+    var bad = 0, n0 = 0;
+    have.forEach(function(d){
+      var x = Number(v[d.k].p75); n0 = Math.max(n0, Number(v[d.k].n)||0);
+      if (x > d.m) bad += 2; else if (x > d.g) bad += 1;
+    });
+    var verdict = bad === 0 ? { t:'Tezlik yaxshi', c:'#1baf7a', s:'Sayt mehmonlar uchun tez ochilyapti.' }
+                : bad <= 2  ? { t:'Tezlik o\'rtacha', c:'#d99200', s:'Sayt ishlayapti, lekin ba\'zi mehmonlar biroz kutib qolyapti.' }
+                            : { t:'Tezlik sekin', c:'#c23b3b', s:'Mehmonlarning bir qismi sayt ochilishini uzoq kutyapti.' };
+    $('#anSpeedSub').innerHTML = '<b style="color:' + verdict.c + ';font-size:17px">' + verdict.t + '</b> &mdash; '
+      + verdict.s + ' Mehmonlarning 75 foizi shu natijani yoki undan yaxshisini ko\'rgan ('
+      + anNum(n0) + ' ta o\'lchov). Baholar Google mezonlari bo\'yicha.';
+    host.innerHTML = '<div class="sp-grid">' + have.map(function(d){
+      var x = Number(v[d.k].p75);
+      var cls = x <= d.g ? 'good' : x <= d.m ? 'mid' : 'bad';
+      var lab = cls === 'good' ? 'Yaxshi' : cls === 'mid' ? 'O\'rtacha' : 'Sekin';
+      return '<div class="sp-c"><div class="k">' + d.t + '<span class="sp-b ' + cls + '">' + lab + '</span></div>'
+           + '<div class="v">' + d.f(x) + '</div><div class="h">' + d.h + '</div></div>';
+    }).join('') + '</div>';
+  }
+
+  /* ---------- detail sections: render / load ---------- */
+  function anRenderSecD(key, dd){
+    if      (key === 'els')   anElements(dd);
+    else if (key === 'ads')   anAds(dd);
+    else if (key === 'when')  anHeat(dd);
+    else if (key === 'where') anGeo(dd);
+    else if (key === 'how')   anPlatform(dd);
+    else if (key === 'who')   anVisitors(dd);
+    else if (key === 'path')  anPath(dd);
+    else if (key === 'speed') anSpeed(dd);
+  }
+  function anLoadSecD(key){
+    var st = AN.dsec[key] || { preset:AN.preset, custom:AN.custom };
+    anFetchD(anRangeOf(st.preset, st.custom), AN.src)
+      .then(function(dd){ anRenderSecD(key, dd); })
+      .catch(function(e){ console.error(e); });
+  }
+  function anLoadD(){
+    AN.dsec = {};
+    var range = anRange();
+    anFetchD(range, AN.src).then(function(dd){
+      anSrcBar(dd);
+      AN_DSECS.forEach(function(k){
+        var st = AN.dsec[k];
+        if (st) return;                       /* a section with its own dates loads itself */
+        anRenderSecD(k, dd);
+      });
+    }).catch(function(e){ console.error(e); });
+  }
+
+  /* ---- dashboard tabs: only one group of reports on screen at a time ---- */
+  AN.tab = 'umumiy';
+  function anTabShow(tab, redraw){
+    AN.tab = tab;
+    $$('#anTabs .atab').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-tab') === tab); });
+    $$('#analyticsView .an-sec').forEach(function(sec){
+      sec.hidden = (sec.getAttribute('data-tab') !== tab);
+    });
+    $('#anSrcBar').hidden = (tab === 'umumiy');
+    if (redraw === false) return;
+    AN.src = null;                /* every tab opens on "Hammasi" */
+    anSrcBar();
+    /* charts measured while hidden come out 0px wide, so redraw the ones now shown
+       (every fetch is memoised, so this costs no extra request) */
+    $$('#analyticsView .an-sec:not([hidden]) .an-secfilter').forEach(function(f){
+      var key = f.getAttribute('data-sec');
+      if (AN_DSECS.indexOf(key) >= 0) anLoadSecD(key);
+      else if (AN.data) anRenderSec(key, AN.data, anRangeOf((AN.sec[key]||AN).preset, (AN.sec[key]||AN).custom));
+    });
+    anReveal();
+  }
+  $('#anTabs').addEventListener('click', function(e){
+    var b = e.target.closest('.atab'); if (b) anTabShow(b.getAttribute('data-tab'), true);
+  });
+
+  function anSwitch(view){
+    var isAn = (view === 'analytics');
+    $('#leadsView').classList.toggle('hidden', isAn);
+    $('#analyticsView').classList.toggle('hidden', !isAn);
+    $$('.vtab').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-view') === view); });
+    if (isAn){
+      anTabShow(AN.tab, false);
+      if (!AN.loaded) anLoad();
+      else setTimeout(function(){ anTrend($('#anTrend'), AN.data.daily); }, 20);
+    }
+  }
+  $('.viewtabs').addEventListener('click', function(e){
+    var b = e.target.closest('.vtab'); if (b) anSwitch(b.getAttribute('data-view'));
+  });
+  $('.an-filters').addEventListener('click', function(e){
+    var c = e.target.closest('.an-chip'); if (!c) return;
+    AN.preset = c.getAttribute('data-pr'); AN.custom = null;
+    $$('.an-chip').forEach(function(x){ x.classList.toggle('active', x === c); });
+    $('#anFrom').value = ''; $('#anTo').value = '';
+    anLoad();
+  });
+  $('#anApply').addEventListener('click', function(){
+    var f = $('#anFrom').value, t = $('#anTo').value;
+    if (!f || !t) return;
+    var from = new Date(f+'T00:00:00'), to = new Date(t+'T00:00:00');
+    to.setDate(to.getDate()+1);
+    if (!(to > from)) return;
+    AN.custom = { from:from, to:to };
+    $$('.an-chip').forEach(function(x){ x.classList.remove('active'); });
+    anLoad();
+  });
+  $('#exList').addEventListener('click', function(e){
+    var r = e.target.closest('.ex-row'); if (r) exSelect(r.getAttribute('data-el'), false);
+  });
+  $('#anSrcBar').addEventListener('click', function(e){
+    var c = e.target.closest('.an-chip'); if (!c) return;
+    AN.src = c.getAttribute('data-src') || null;
+    $$('.an-chip', $('#anSrcBar')).forEach(function(x){ x.classList.toggle('active', x === c); });
+    anLoadD();
+  });
+  $$('.an-secfilter').forEach(function(f){
+    f.addEventListener('click', function(e){
+      var c = e.target.closest('.an-chip'); if (!c) return;
+      var key = f.getAttribute('data-sec');
+      $$('.an-chip', f).forEach(function(x){ x.classList.toggle('active', x === c); });
+      if (AN_DSECS.indexOf(key) >= 0){
+        AN.dsec[key] = { preset:c.getAttribute('data-pr'), custom:null };
+        anLoadSecD(key);
+      } else {
+        AN.sec[key] = { preset:c.getAttribute('data-pr'), custom:null };
+        anLoadSec(key);
+      }
+    });
+  });
+
+  var kpiRow = $('#anKpis');
+  function kpiNavState(){
+    var max = kpiRow.scrollWidth - kpiRow.clientWidth - 2;
+    $('.kpi-nav.prev').classList.toggle('off', kpiRow.scrollLeft <= 6);
+    $('.kpi-nav.next').classList.toggle('off', max <= 4 || kpiRow.scrollLeft >= max - 4);
+  }
+  function kpiNav(dir){
+    kpiRow.scrollBy({ left: dir * Math.max(250, kpiRow.clientWidth * 0.8), behavior:'smooth' });
+  }
+  $('.kpi-nav.prev').addEventListener('click', function(){ kpiNav(-1); });
+  $('.kpi-nav.next').addEventListener('click', function(){ kpiNav(1); });
+  kpiRow.addEventListener('scroll', kpiNavState);
+
+  var anRz = null;
+  window.addEventListener('resize', function(){
+    clearTimeout(anRz);
+    anRz = setTimeout(function(){
+      if (AN.data && !$('#analyticsView').classList.contains('hidden')) anTrend($('#anTrend'), AN.data.daily);
+    }, 200);
+  });
 
   /* ---------------- BOOT ---------------- */
   sb.auth.getSession().then(function(res){
