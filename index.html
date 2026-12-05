@@ -118,8 +118,10 @@
   .btn-submit:hover{transform:translateY(-2px);filter:brightness(1.05)}
   .btn-reply:hover{filter:brightness(1.05)}
   .lnk-foot:hover{color:#fff}
-  .inp:focus{border-color:#1F92FC}
-  .jk-tel:focus-within{border-color:#1F92FC}
+  /* !important shart: maydonlarda ramka inline style bilan yozilgan,
+     inline esa oddiy CSS qoidasidan kuchliroq - usiz fokus ko'rinmaydi. */
+  .inp:focus{border-color:#1F92FC !important}
+  .jk-tel:focus-within{border-color:#1F92FC !important}
   .jk-tel input::placeholder{color:#b3bdcc}
   .hero-fallback,.doctor-fallback{display:none}
 
