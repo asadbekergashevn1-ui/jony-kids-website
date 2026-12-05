@@ -1549,7 +1549,9 @@
          ham shu yerda yig'iladi; ism/telefon Meta'ga hech qachon ketmaydi. */
       var leadEventId = null, leadAttrib = null;
       if (window.jkMeta && window.jkMeta.on) {
-        leadEventId = window.jkMeta.newId();
+        /* 'lead_' prefiksi CRM jamoasi bilan kelishilgan. Bu bitta qiymat
+           uch joyga ketadi: brauzerdagi Pixel Lead'i, CRM so'rovi va baza. */
+        leadEventId = 'lead_' + window.jkMeta.newId();
         leadAttrib = window.jkMeta.attrib();
         leadAttrib.lead_event_id = leadEventId;
       }
