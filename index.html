@@ -1579,6 +1579,16 @@
          CRM ham xuddi shu event_id ni oladi - Meta ikkalasini bitta lid deb
          biladi (dedup). Baza javobini kutmaymiz: baza ishlamay qolsa ham
          Pixel va CRM bir xil hodisani ko'rsatishi kerak. */
+      /* Advanced Matching: ota-onaning telefoni Lead'dan OLDIN beriladi.
+         Pixel uni yuborishdan avval SHA-256 bilan hashlaydi - ochiq raqam
+         Meta'ga ketmaydi. Faqat telefon; ism, kurs va bolaga oid hech narsa
+         bu yerga qo'shilmasin. */
+      if (window.jkMeta && window.jkMeta.on && window.fbq) {
+        var amPhone = telDigits(phoneI.value);
+        if (amPhone.length === 9) {
+          try { fbq('init', '1725502678247646', { ph: '998' + amPhone }); } catch(_){}
+        }
+      }
       if (window.jkMeta) window.jkMeta.track('Lead', {
         content_name:     window.jkMeta.courseCode(data.course),
         content_category: 'kids_english',
