@@ -1129,13 +1129,30 @@
   var AD_KEYS = ['fbclid','utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id'];
   var AD_TTL  = 90*24*60*60*1000;
   try {
-    var q0 = new URLSearchParams(location.search), fresh = {}, any = false;
-    for (var ai = 0; ai < AD_KEYS.length; ai++) {
-      var av = q0.get(AD_KEYS[ai]);
-      if (av) { fresh[AD_KEYS[ai]] = String(av).slice(0,300); any = true; }
+    var q0 = new URLSearchParams(location.search);
+    var UTM_KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id'];
+    var fresh = {}, hasUtm = false;
+    for (var ai = 0; ai < UTM_KEYS.length; ai++) {
+      var av = q0.get(UTM_KEYS[ai]);
+      if (av) { fresh[UTM_KEYS[ai]] = String(av).slice(0,300); hasUtm = true; }
     }
-    if (any) { fresh.savedAt = Date.now(); localStorage.setItem('jk_ad', JSON.stringify(fresh)); }
-    if (fresh.fbclid) localStorage.setItem('jk_fbc', 'fb.1.' + Date.now() + '.' + fresh.fbclid);
+    var fbclid = q0.get('fbclid');
+    if (hasUtm) {
+      /* yangi kampaniya - eski UTM'lar butunlay almashtiriladi (oxirgi klik hisoblanadi) */
+      if (fbclid) fresh.fbclid = String(fbclid).slice(0,300);
+      fresh.savedAt = Date.now();
+      localStorage.setItem('jk_ad', JSON.stringify(fresh));
+    } else if (fbclid) {
+      /* faqat fbclid, UTM yo'q - bu ko'pincha Facebook'dagi oddiy ulashuv havolasi.
+         Klikni yangilaymiz, lekin ilgari saqlangan kampaniyani O'CHIRMAYMIZ. */
+      var prev = {};
+      try { prev = JSON.parse(localStorage.getItem('jk_ad') || '{}') || {}; } catch(_){}
+      prev.fbclid = String(fbclid).slice(0,300);
+      prev.savedAt = Date.now();
+      localStorage.setItem('jk_ad', JSON.stringify(prev));
+    }
+    /* UTM'siz oddiy kirishda saqlangani o'z holicha qolaveradi. */
+    if (fbclid) localStorage.setItem('jk_fbc', 'fb.1.' + Date.now() + '.' + fbclid);
   } catch(_){}
   function adMarks(){
     try {

@@ -94,6 +94,7 @@ export default async function handler(req, res) {
       parent: name,
       course: course,
       page: pageUrl,
+      event_source_url: pageUrl,   // CAPI shu nom bilan kutadi
       utm_source: pick('utm_source'),
       utm_medium: pick('utm_medium'),
       utm_campaign: pick('utm_campaign'),
