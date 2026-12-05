@@ -119,6 +119,8 @@
   .btn-reply:hover{filter:brightness(1.05)}
   .lnk-foot:hover{color:#fff}
   .inp:focus{border-color:#1F92FC}
+  .jk-tel:focus-within{border-color:#1F92FC}
+  .jk-tel input::placeholder{color:#b3bdcc}
   .hero-fallback,.doctor-fallback{display:none}
 
   /* ============ LIVELINESS • HOVERS • MAGIC SCROLL ============ */
@@ -790,7 +792,12 @@
         <label style="display:block;font-size:13.5px;font-weight:600;color:#53617a;margin-bottom:6px">Ismingiz</label>
         <input name="name" type="text" placeholder="Ismingiz" class="inp" style="width:100%;border:1.5px solid #e4ebf3;border-radius:13px;padding:13px 15px;font-size:15px;font-family:inherit;margin-bottom:16px;outline:none;transition:border-color .2s">
         <label style="display:block;font-size:13.5px;font-weight:600;color:#53617a;margin-bottom:6px">Telefon raqamingiz</label>
-        <input name="phone" type="tel" placeholder="+998 __ ___ __ __" class="inp" style="width:100%;border:1.5px solid #e4ebf3;border-radius:13px;padding:13px 15px;font-size:15px;font-family:inherit;margin-bottom:16px;outline:none;transition:border-color .2s">
+        <div class="jk-tel" style="width:100%;display:flex;align-items:center;border:1.5px solid #e4ebf3;border-radius:13px;background:#fff;margin-bottom:16px;transition:border-color .2s">
+          <span aria-hidden="true" style="flex:none;padding:13px 0 13px 15px;font-size:15px;font-family:inherit;color:#7a8aa3;-webkit-user-select:none;user-select:none">+998</span>
+          <input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national"
+                 placeholder="90 123 45 67" aria-label="Telefon raqamingiz: +998 dan keyingi 9 ta raqam"
+                 style="flex:1 1 auto;min-width:0;border:0;background:transparent;padding:13px 15px 13px 7px;font-size:15px;font-family:inherit;outline:none;border-radius:13px">
+        </div>
         <label style="display:block;font-size:13.5px;font-weight:600;color:#53617a;margin-bottom:6px">Kerakli kursni tanlang</label>
         <select name="course" class="inp" style="width:100%;border:1.5px solid #e4ebf3;border-radius:13px;padding:13px 15px;font-size:15px;font-family:inherit;margin-bottom:10px;outline:none;background:#fff;transition:border-color .2s">
           <option value="Junior English (5-6 yosh)">Junior English (5-6 yosh)</option>
@@ -1485,10 +1492,38 @@
     /* faqat O'zbekiston raqami: +998 XX XXX XX XX - jami 12 ta raqam.
        Yozuv usuli muhim emas (probel, qavs, chiziqcha, boshida +998 yoki 998
        yoki 8 ta raqamli lokal ko'rinish emas) - faqat raqamlar hisoblanadi. */
-    function phoneDigits(p){ return String(p == null ? '' : p).replace(/[^0-9]/g,''); }
-    function valPhone(p){ return /^998\d{9}$/.test(phoneDigits(p)); }
+    /* Maydonda faqat +998 dan KEYINGI 9 ta raqam turadi. Prefiks alohida
+       <span> ichida - uni tahrirlab yoki o'chirib bo'lmaydi.
+       To'liq raqam joylashtirilsa (+998901234567, 998901234567, +998 90 123-45-67)
+       belgilar tozalanadi va boshidagi 998 olib tashlanadi. "998" bilan
+       boshlanadigan haqiqiy 9 xonali raqam (99 operator kodi) buzilmaydi:
+       kesish faqat uzunlik 9 dan oshganda bo'ladi. */
+    function telDigits(v){
+      var d = String(v == null ? '' : v).replace(/[^0-9]/g,'');
+      if (d.length > 9 && d.slice(0,3) === '998') d = d.slice(3);
+      return d.slice(0,9);
+    }
+    function telFormat(d){                       /* 901234567 -> "90 123 45 67" */
+      var out = d.slice(0,2);
+      if (d.length > 2) out += ' ' + d.slice(2,5);
+      if (d.length > 5) out += ' ' + d.slice(5,7);
+      if (d.length > 7) out += ' ' + d.slice(7,9);
+      return out;
+    }
+    function valPhone(p){ return telDigits(p).length === 9; }
     /* bazaga va CRM'ga doim bitta ko'rinishda ketsin: +998XXXXXXXXX */
-    function normPhone(p){ var d = phoneDigits(p); return valPhone(d) ? '+' + d : String(p).trim(); }
+    function normPhone(p){ var d = telDigits(p); return d.length === 9 ? '+998' + d : String(p).trim(); }
+    /* niqob: yozganda ham, joylashtirganda ham. Kursor o'z o'rnida qoladi. */
+    phoneI.addEventListener('input', function(){
+      var el = this, caret = el.selectionStart;
+      var before = el.value.slice(0, caret).replace(/[^0-9]/g,'').length;
+      var val = telFormat(telDigits(el.value));
+      if (val === el.value) return;
+      el.value = val;
+      var pos = 0, seen = 0;
+      while (pos < val.length && seen < before) { if (val.charCodeAt(pos) > 47 && val.charCodeAt(pos) < 58) seen++; pos++; }
+      try { el.setSelectionRange(pos, pos); } catch(_){}
+    });
     /* analytics: visitor started filling the form (fires once) */
     var formStarted = false;
     form.addEventListener('input', function(){
@@ -1500,7 +1535,7 @@
     form.addEventListener('submit', function(e){
       e.preventDefault();
       if(!nameI.value.trim()){ err.textContent='Iltimos, ismingizni kiriting.'; err.style.display='block'; nameI.focus(); return; }
-      if(!valPhone(phoneI.value)){ err.textContent="Telefon raqamni +998 XX XXX XX XX ko'rinishida kiriting."; err.style.display='block'; phoneI.focus(); return; }
+      if(!valPhone(phoneI.value)){ err.textContent="Raqamni to'liq kiriting: 90 123 45 67"; err.style.display='block'; phoneI.focus(); return; }
       var termizEl = $('[name=termiz]:checked', form);
       if(!termizEl){ err.textContent="Iltimos, Termizda yashaysizmi — javobni tanlang."; err.style.display='block'; $('[name=termiz]', form).focus(); return; }
       err.style.display='none';
