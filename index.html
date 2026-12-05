@@ -781,6 +781,12 @@
       <h3 style="font-family:Fredoka,sans-serif;font-weight:600;font-size:22px;margin:0 0 6px;color:#17233b">Ro'yxatdan o'tish</h3>
       <p style="font-size:14px;color:#7a8aa3;margin:0 0 20px">Bonuslar va maxsus narxda yozilishga ulgurish uchun shoshiling!</p>
       <form novalidate>
+        <!-- Spamga qarshi yashirin maydon. Odam ko'rmaydi va to'ldirmaydi; bot
+             to'ldirsa CRM arizani jim tashlab yuboradi. Nomi aynan "website"
+             bo'lishi shart - CRM shu nom bo'yicha taniydi. -->
+        <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+          <label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        </div>
         <label style="display:block;font-size:13.5px;font-weight:600;color:#53617a;margin-bottom:6px">Ismingiz</label>
         <input name="name" type="text" placeholder="Ismingiz" class="inp" style="width:100%;border:1.5px solid #e4ebf3;border-radius:13px;padding:13px 15px;font-size:15px;font-family:inherit;margin-bottom:16px;outline:none;transition:border-color .2s">
         <label style="display:block;font-size:13.5px;font-weight:600;color:#53617a;margin-bottom:6px">Telefon raqamingiz</label>
@@ -1084,7 +1090,8 @@
   /* ---- safe no-op, so every call site works before/without arming ---- */
   window.jkMeta = {
     on:false, track:function(){return null;}, newId:function(){return null;},
-    attrib:function(){return null;}, ctaLoc:function(){return 'other';},
+    attrib:function(){return null;}, adMarks:function(){return {};},
+    ctaLoc:function(){return 'other';},
     courseCode:function(){return null;}
   };
 
@@ -1113,12 +1120,32 @@
             Math.random().toString(36).slice(2)).slice(0,32);
   }
 
-  /* ---- fbclid -> fbc, kept past the visit (an ad click can convert later) ----
-     format: fb.<subdomain index>.<click time>.<fbclid>   (1 = jonykids.uz) */
+  /* ---- Reklama belgilari 90 kun saqlanadi -------------------------------
+     Kirish sahifasidagi fbclid va UTM localStorage'ga yoziladi: foydalanuvchi
+     ichki sahifaga o'tsa ham, ertasiga qaytib kelsa ham yo'qolmaydi. Reklamasiz
+     kirish eski belgilarni O'CHIRMAYDI - aks holda to'g'ridan-to'g'ri qaytgan
+     ota-ona reklamadan kelgani bilinmay qolardi.
+     fbc format: fb.<subdomen>.<klik vaqti>.<fbclid>   (1 = jonykids.uz) */
+  var AD_KEYS = ['fbclid','utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id'];
+  var AD_TTL  = 90*24*60*60*1000;
   try {
-    var clid = new URLSearchParams(location.search).get('fbclid');
-    if (clid) localStorage.setItem('jk_fbc', 'fb.1.' + Date.now() + '.' + clid);
+    var q0 = new URLSearchParams(location.search), fresh = {}, any = false;
+    for (var ai = 0; ai < AD_KEYS.length; ai++) {
+      var av = q0.get(AD_KEYS[ai]);
+      if (av) { fresh[AD_KEYS[ai]] = String(av).slice(0,300); any = true; }
+    }
+    if (any) { fresh.savedAt = Date.now(); localStorage.setItem('jk_ad', JSON.stringify(fresh)); }
+    if (fresh.fbclid) localStorage.setItem('jk_fbc', 'fb.1.' + Date.now() + '.' + fresh.fbclid);
   } catch(_){}
+  function adMarks(){
+    try {
+      var o = JSON.parse(localStorage.getItem('jk_ad') || '{}') || {};
+      if (!o.savedAt || Date.now() - o.savedAt > AD_TTL) return {};
+      var out = {};
+      for (var i = 0; i < AD_KEYS.length; i++) if (o[AD_KEYS[i]]) out[AD_KEYS[i]] = o[AD_KEYS[i]];
+      return out;
+    } catch(_){ return {}; }
+  }
 
   function cookie(n){
     try { var m = document.cookie.match('(^|;)\\s*' + n + '\\s*=\\s*([^;]+)'); return m ? m.pop() : null; }
@@ -1131,14 +1158,18 @@
   function attrib(){
     var utm = {};
     try { utm = JSON.parse(sessionStorage.getItem('jk_src') || '{}') || {}; } catch(_){}
+    var ad = adMarks();   /* shu tashrifda bo'lmasa - 90 kunlik xotiradan */
     return {
       fbp:          cookie('_fbp') || null,
       fbc:          cookie('_fbc') || stored('jk_fbc') || null,
+      fbclid:       ad.fbclid || null,
       source:       utm.source || null,
-      utm_source:   utm.utm_source || null,
-      utm_medium:   utm.utm_medium || null,
-      utm_campaign: utm.utm_campaign || null,
-      utm_content:  utm.utm_content || null
+      utm_source:   utm.utm_source || ad.utm_source || null,
+      utm_medium:   utm.utm_medium || ad.utm_medium || null,
+      utm_campaign: utm.utm_campaign || ad.utm_campaign || null,
+      utm_content:  utm.utm_content || ad.utm_content || null,
+      utm_term:     ad.utm_term || null,
+      utm_id:       ad.utm_id || null
     };
   }
 
@@ -1200,7 +1231,7 @@
   }
 
   window.jkMeta = {
-    on:true, track:track, newId:uuid, attrib:attrib,
+    on:true, track:track, newId:uuid, attrib:attrib, adMarks:adMarks,
     ctaLoc:ctaLoc, courseCode:courseCode,
     eventId:function(n){ return lastIds[n] || null; }
   };
@@ -1434,7 +1465,13 @@
     var form = $('form', root), err = $('.jk-err', root);
     var nameI = $('[name=name]', form), phoneI = $('[name=phone]', form);
     var inModal = !!(host.closest && host.closest('#regModal'));
-    function valPhone(p){ return p.replace(/[^0-9]/g,'').length >= 7; }
+    /* faqat O'zbekiston raqami: +998 XX XXX XX XX - jami 12 ta raqam.
+       Yozuv usuli muhim emas (probel, qavs, chiziqcha, boshida +998 yoki 998
+       yoki 8 ta raqamli lokal ko'rinish emas) - faqat raqamlar hisoblanadi. */
+    function phoneDigits(p){ return String(p == null ? '' : p).replace(/[^0-9]/g,''); }
+    function valPhone(p){ return /^998\d{9}$/.test(phoneDigits(p)); }
+    /* bazaga va CRM'ga doim bitta ko'rinishda ketsin: +998XXXXXXXXX */
+    function normPhone(p){ var d = phoneDigits(p); return valPhone(d) ? '+' + d : String(p).trim(); }
     /* analytics: visitor started filling the form (fires once) */
     var formStarted = false;
     form.addEventListener('input', function(){
@@ -1446,11 +1483,11 @@
     form.addEventListener('submit', function(e){
       e.preventDefault();
       if(!nameI.value.trim()){ err.textContent='Iltimos, ismingizni kiriting.'; err.style.display='block'; nameI.focus(); return; }
-      if(!valPhone(phoneI.value)){ err.textContent="Iltimos, to'g'ri telefon raqam kiriting."; err.style.display='block'; phoneI.focus(); return; }
+      if(!valPhone(phoneI.value)){ err.textContent="Telefon raqamni +998 XX XXX XX XX ko'rinishida kiriting."; err.style.display='block'; phoneI.focus(); return; }
       var termizEl = $('[name=termiz]:checked', form);
       if(!termizEl){ err.textContent="Iltimos, Termizda yashaysizmi — javobni tanlang."; err.style.display='block'; $('[name=termiz]', form).focus(); return; }
       err.style.display='none';
-      var btn = $('button[type=submit]', form); btn.textContent='Yuborilmoqda…'; btn.style.opacity='.7';
+      var btn = $('button[type=submit]', form); btn.textContent='Yuborilmoqda…'; btn.style.opacity='.7'; btn.disabled = true;
       var courseEl = $('[name=course]', form);
       if (window.jkTrack) window.jkTrack('form_submit', courseEl ? courseEl.value : null, null, window.jkLastEl ? window.jkLastEl() : null);
       /* Meta: bitta event_id - bazadagi qator va brauzer eventi uchun bir xil.
@@ -1464,7 +1501,7 @@
       }
       var data = {
         name:   nameI.value.trim(),
-        phone:  phoneI.value.trim(),
+        phone:  normPhone(phoneI.value),
         course: courseEl ? courseEl.value : null,
         in_termiz: termizEl.value,
         session_id: (window.jkSession ? window.jkSession() : null),
@@ -1473,21 +1510,34 @@
         user_agent: navigator.userAgent,
         attrib: leadAttrib
       };
+      /* CRM uchun qo'shimchalar. Supabase'ga ketadigan `data` tegilmaydi -
+         unda faqat jadvaldagi ustunlar bo'lishi kerak. */
+      var hpEl = $('[name=website]', form);
+      var leadPayload = {};
+      for (var pk in data) if (Object.prototype.hasOwnProperty.call(data, pk)) leadPayload[pk] = data[pk];
+      leadPayload.event_id   = leadEventId;
+      leadPayload.event_time = Math.floor(Date.now()/1000);
+      if (hpEl && hpEl.value) leadPayload.website = hpEl.value.slice(0,200);
+
+      /* Meta: Lead hodisasi forma tekshiruvdan o'tishi bilan yuboriladi.
+         CRM ham xuddi shu event_id ni oladi - Meta ikkalasini bitta lid deb
+         biladi (dedup). Baza javobini kutmaymiz: baza ishlamay qolsa ham
+         Pixel va CRM bir xil hodisani ko'rsatishi kerak. */
+      if (window.jkMeta) window.jkMeta.track('Lead', {
+        content_name:     window.jkMeta.courseCode(data.course),
+        content_category: 'kids_english',
+        form:             inModal ? 'modal' : 'ariza',
+        cta_location:     window.jkMeta.ctaLoc(window.jkLastEl ? window.jkLastEl() : null)
+      }, { key:'ok', repeat:true, eventId: leadEventId });
+
       var done = function(){
         idle.style.display='none'; ready.style.display='block';
-        btn.textContent="Ro'yxatdan o'tish"; btn.style.opacity='1';
+        btn.textContent="Ro'yxatdan o'tish"; btn.style.opacity='1'; btn.disabled = false;
       };
-      notifyLead(data);
+      notifyLead(leadPayload);
       saveLead(data)
         .then(function(r){
           if(!r.ok){ throw new Error('HTTP '+r.status); }
-          /* faqat shu yerda - baza arizani haqiqatdan qabul qilgandan keyin */
-          if (window.jkMeta) window.jkMeta.track('Lead', {
-            content_name:     window.jkMeta.courseCode(data.course),
-            content_category: 'kids_english',
-            form:             inModal ? 'modal' : 'ariza',
-            cta_location:     window.jkMeta.ctaLoc(window.jkLastEl ? window.jkLastEl() : null)
-          }, { key:'ok', eventId: leadEventId });
         })
         .catch(function(e){
           console.error('Lidni saqlashda xatolik:', e);

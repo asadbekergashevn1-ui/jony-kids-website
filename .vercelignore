@@ -10,3 +10,5 @@ natija videolar/
 Ota-onalar fikri images/
 # baza sxemasi — saytga chiqmasligi kerak
 sql/
+# ichki hujjatlar (TZ va h.k.) — saytga chiqmasligi kerak
+uploads/
