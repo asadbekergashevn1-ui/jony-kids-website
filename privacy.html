@@ -89,6 +89,17 @@
      natija yuboriladi. Meta undan raqamingizni tiklab olmaydi &mdash; hash faqat Meta bazasidagi
      mavjud hashlar bilan solishtiriladi, shunda arizangizni qaysi reklama keltirgani aniqlanadi.
      Facebook va Instagram reklama formasidan kelgan arizalar uchun ham xuddi shunday.</p>
+  <p>Bu server xabarida Meta'ga aniq nimalar yuborilishi:</p>
+  <ul>
+    <li><b>telefon raqamingiz</b> &mdash; faqat SHA-256 hash ko'rinishida, ochiq emas;</li>
+    <li><b>ichki ariza raqamingiz</b> (bazamizdagi lid raqami) &mdash; u ham SHA-256 hash ko'rinishida;</li>
+    <li><b>IP manzilingiz va brauzeringiz nomi</b> (user agent) &mdash; bular Meta'ning texnik talabiga
+        ko'ra ochiq yuboriladi, hash qilinmaydi;</li>
+    <li>brauzeringizdagi reklama belgilari: <code>_fbp</code> va <code>_fbc</code>;</li>
+    <li>arizani qoldirgan sahifangiz manzili va ariza yuborilgan vaqt.</li>
+  </ul>
+  <p><b>Ismingiz va elektron pochtangiz bu xabarga qo'shilmaydi</b>, farzandingiz haqidagi hech qanday
+     ma'lumot ham yuborilmaydi.</p>
   <p><b>Meta'ga hech qachon yuborilmaydi:</b> farzandingizning ismi, yoshi yoki boshqa shaxsiy
      ma'lumoti; sizning ismingiz va forma ichiga yozgan matningiz. Telefon raqamingiz esa faqat
      yuqorida aytilgan hash ko'rinishida uzatiladi &mdash; ochiq holda hech qachon yuborilmaydi,
@@ -118,7 +129,7 @@
   <ul>
     <li>Markazning murojaatlar bilan ishlovchi xodimlari — faqat ishi uchun zarur hajmda;</li>
     <li>Markaz foydalanadigan mijozlar bazasi (CRM) va server xizmati — faqat ma'lumotni saqlash va qayta ishlash uchun, bizning topshirig'imiz bilan;</li>
-    <li>Meta Platforms — faqat reklama o'lchovi uchun va faqat 1b bandda sanab o'tilgan hajmda (ismingiz va farzandingiz haqidagi ma'lumot yuborilmaydi; telefon raqamingiz esa faqat qaytarib bo'lmaydigan hash ko'rinishida);</li>
+    <li>Meta Platforms — faqat reklama o'lchovi uchun va faqat 1b bandda sanab o'tilgan hajmda (ismingiz va farzandingiz haqidagi ma'lumot yuborilmaydi; telefon raqamingiz faqat qaytarib bo'lmaydigan hash ko'rinishida; IP manzilingiz va brauzeringiz nomi esa ochiq);</li>
     <li>qonunda belgilangan hollarda — vakolatli davlat organlari.</li>
   </ul>
 
@@ -202,6 +213,17 @@
      recover your number from it; the hash is only compared against hashes already held in Meta's
      own records, so that your request can be attributed to the right ad. The same applies to
      requests that reach us through a Facebook or Instagram lead form.</p>
+  <p>Exactly what that server message sends to Meta:</p>
+  <ul>
+    <li><b>your phone number</b> &mdash; only as a SHA-256 hash, never in the clear;</li>
+    <li><b>your internal request number</b> (the lead id in our records) &mdash; also as a SHA-256 hash;</li>
+    <li><b>your IP address and browser name</b> (user agent) &mdash; these are sent unhashed, as Meta
+        technically requires;</li>
+    <li>the advertising identifiers stored in your browser: <code>_fbp</code> and <code>_fbc</code>;</li>
+    <li>the address of the page you submitted from, and the time of submission.</li>
+  </ul>
+  <p><b>Your name and e-mail address are not included in that message</b>, and no information about your
+     child is sent either.</p>
   <p><b>The following is never sent to Meta:</b> your child's name, age or any other personal detail;
      your own name or anything you type into the form. Your phone number is transmitted only as the
      hash described above &mdash; never in the clear, and the browser pixel does not send it at all.
@@ -230,7 +252,7 @@
   <ul>
     <li>Centre staff who handle enquiries, only to the extent needed for their work;</li>
     <li>the customer database (CRM) and hosting providers we use, only to store and process data on our instructions;</li>
-    <li>Meta Platforms &mdash; for advertising measurement only, and only to the extent listed in section 1b (never your name or any data about your child; your phone number only as an irreversible hash);</li>
+    <li>Meta Platforms &mdash; for advertising measurement only, and only to the extent listed in section 1b (never your name or any data about your child; your phone number only as an irreversible hash; your IP address and browser name unhashed);</li>
     <li>competent public authorities, where required by law.</li>
   </ul>
 
