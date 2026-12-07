@@ -45,7 +45,7 @@
 <!-- ===================== O'ZBEKCHA ===================== -->
 <section id="uz" lang="uz">
   <h1>Maxfiylik siyosati</h1>
-  <p class="meta">Kuchga kirgan sana: 25.11.2026</p>
+  <p class="meta">Kuchga kirgan sana: 07.12.2026</p>
 
   <p>Ushbu siyosat Jony Kids English o'quv markazi (Termiz shahri, keyingi o'rinlarda — «Markaz», «biz») sayt, Facebook va Instagram reklamalaridagi ariza formalari hamda boshqa murojaat kanallari orqali olingan shaxsga doir ma'lumotlarni qanday yig'ishi, ishlatishi va himoya qilishini tushuntiradi. Ma'lumotlar O'zbekiston Respublikasining «Shaxsga doir ma'lumotlar to'g'risida»gi Qonuniga muvofiq qayta ishlanadi.</p>
 
@@ -71,7 +71,7 @@
      Brauzeringizda &laquo;Do Not Track&raquo; yoki &laquo;Global Privacy Control&raquo; yoqilgan bo'lsa,
      sayt umuman statistika yig'maydi. Statistika faqat saytni yaxshilash uchun ishlatiladi.</p>
 
-  <h2>1b. Reklama o'lchovi (Meta Pixel)</h2>
+  <h2>1b. Reklama o'lchovi (Meta Pixel va Conversions API)</h2>
   <p>Saytda Meta Platforms Ireland Ltd. (Facebook, Instagram) kompaniyasining &laquo;Meta Pixel&raquo;
      o'lchov vositasi ishlatiladi. U reklamalarimiz qanchalik samarali ishlayotganini bilish va reklama
      byudjetini to'g'ri taqsimlash uchun kerak.</p>
@@ -81,21 +81,36 @@
      boshlaganingiz va arizangiz qabul qilingani. Bular bilan birga brauzeringizda saqlanadigan
      reklama belgilari ham uzatiladi: <code>_fbp</code> cookie fayli va reklamani bosib kelganingizda
      havolaga qo'shilgan <code>fbclid</code> belgisi.</p>
+  <p><b>Conversions API (server orqali o'lchov).</b> Arizangiz qabul qilingach, mijozlar bazamizni
+     boshqaruvchi tizim (CRM) Meta'ga server orqali ham xabar beradi &mdash; bu Meta'ning
+     &laquo;Conversions API&raquo; xizmati. Shu xabarda <b>telefon raqamingiz ham bo'ladi, lekin
+     faqat shifrlangan (hash) ko'rinishda</b>: raqam SHA-256 algoritmi yordamida qaytarib
+     bo'lmaydigan belgilar ketma-ketligiga aylantiriladi va Meta'ga ochiq raqam emas, faqat shu
+     natija yuboriladi. Meta undan raqamingizni tiklab olmaydi &mdash; hash faqat Meta bazasidagi
+     mavjud hashlar bilan solishtiriladi, shunda arizangizni qaysi reklama keltirgani aniqlanadi.
+     Facebook va Instagram reklama formasidan kelgan arizalar uchun ham xuddi shunday.</p>
   <p><b>Meta'ga hech qachon yuborilmaydi:</b> farzandingizning ismi, yoshi yoki boshqa shaxsiy
-     ma'lumoti; sizning ismingiz, telefon raqamingiz va forma ichiga yozgan matningiz. Meta'ning
-     forma maydonlarini avtomatik o'qish imkoniyati (&laquo;Automatic Advanced Matching&raquo;)
+     ma'lumoti; sizning ismingiz va forma ichiga yozgan matningiz. Telefon raqamingiz esa faqat
+     yuqorida aytilgan hash ko'rinishida uzatiladi &mdash; ochiq holda hech qachon yuborilmaydi,
+     va brauzerdagi piksel uni umuman yubormaydi. Meta'ning
+     forma maydonlarini o'zi avtomatik o'qish imkoniyati (&laquo;Automatic Advanced Matching&raquo;)
      kodimizda maxsus o'chirib qo'yilgan. Tanlagan kursingiz Meta'ga yoshni ko'rsatmaydigan umumiy
      kod sifatida uzatiladi: <code>junior</code>, <code>pre_senior</code> yoki <code>senior</code>.</p>
   <p>Brauzeringizda &laquo;Do Not Track&raquo; yoki &laquo;Global Privacy Control&raquo; yoqilgan bo'lsa,
-     piksel umuman yuklanmaydi va Meta'ga hech narsa yuborilmaydi. Shuningdek pikselni cookie
-     fayllarni bloklash yoki reklamani bloklovchi brauzer kengaytmalari orqali to'xtatishingiz mumkin.
-     Bu holatlarning hech biri ariza qoldirishingizga to'sqinlik qilmaydi.</p>
+     piksel umuman yuklanmaydi va <b>brauzeringizdan</b> Meta'ga hech narsa yuborilmaydi.
+     Shuningdek pikselni cookie fayllarni bloklash yoki reklamani bloklovchi brauzer
+     kengaytmalari orqali to'xtatishingiz mumkin. Lekin bu sozlamalar yuqorida aytilgan
+     server orqali yuboriladigan xabarga (Conversions API) ta'sir qilmaydi: u brauzeringizda
+     emas, bizning serverimizda yuzaga keladi va faqat siz arizani o'zingiz yuborganingizda
+     sodir bo'ladi. Agar telefon raqamingiz hash ko'rinishida ham Meta'ga ketishini
+     istamasangiz, 8-bandda yozilgan tartibda ma'lumotlaringizni o'chirishni so'rashingiz
+     mumkin. Bu holatlarning hech biri ariza qoldirishingizga to'sqinlik qilmaydi.</p>
 
   <h2>2. Ma'lumotlardan nima uchun foydalanamiz</h2>
   <ul>
     <li>siz bilan bog'lanib, bepul sinov darsiga yozish va farzandingizga mos guruhni tanlash;</li>
     <li>kurslar, narxlar va dars jadvali haqida ma'lumot berish;</li>
-    <li>reklama samaradorligini umumlashgan (shaxssiz) ko'rinishda tahlil qilish.</li>
+    <li>reklama samaradorligini o'lchash: arizangiz qaysi reklamadan kelganini aniqlash (qanday ma'lumot va qanday ko'rinishda uzatilishi 1b bandda yozilgan).</li>
   </ul>
   <p>Ma'lumotlaringizni sotmaymiz, ijaraga bermaymiz va boshqa kompaniyalarga ularning reklamasi uchun bermaymiz.</p>
 
@@ -103,7 +118,7 @@
   <ul>
     <li>Markazning murojaatlar bilan ishlovchi xodimlari — faqat ishi uchun zarur hajmda;</li>
     <li>Markaz foydalanadigan mijozlar bazasi (CRM) va server xizmati — faqat ma'lumotni saqlash va qayta ishlash uchun, bizning topshirig'imiz bilan;</li>
-    <li>Meta Platforms — faqat reklama o'lchovi uchun va faqat 1b bandda sanab o'tilgan hajmda (ism, telefon va bola haqidagi ma'lumot bundan mustasno);</li>
+    <li>Meta Platforms — faqat reklama o'lchovi uchun va faqat 1b bandda sanab o'tilgan hajmda (ismingiz va farzandingiz haqidagi ma'lumot yuborilmaydi; telefon raqamingiz esa faqat qaytarib bo'lmaydigan hash ko'rinishida);</li>
     <li>qonunda belgilangan hollarda — vakolatli davlat organlari.</li>
   </ul>
 
@@ -143,7 +158,7 @@
 <!-- ===================== ENGLISH ===================== -->
 <section id="en" lang="en">
   <h1>Privacy Policy</h1>
-  <p class="meta">Effective date: 25 November 2026</p>
+  <p class="meta">Effective date: 7 December 2026</p>
 
   <p>This policy explains how Jony Kids English learning centre (Termez, Uzbekistan; "the Centre", "we") collects, uses and protects personal data received through our website, lead forms in Facebook and Instagram ads, and other contact channels. Personal data is processed in accordance with the Law of the Republic of Uzbekistan "On Personal Data".</p>
 
@@ -169,7 +184,7 @@
      If &ldquo;Do Not Track&rdquo; or &ldquo;Global Privacy Control&rdquo; is enabled in your browser, the site
      collects no statistics at all. The statistics are used only to improve the website.</p>
 
-  <h2>1b. Advertising measurement (Meta Pixel)</h2>
+  <h2>1b. Advertising measurement (Meta Pixel and Conversions API)</h2>
   <p>This website uses the &ldquo;Meta Pixel&rdquo; measurement tool from Meta Platforms Ireland Ltd.
      (Facebook, Instagram). We use it to understand how well our ads perform and to allocate our
      advertising budget sensibly.</p>
@@ -179,21 +194,35 @@
      that your request was accepted. Alongside these it transmits the advertising identifiers stored in
      your browser: the <code>_fbp</code> cookie and the <code>fbclid</code> parameter that is added to
      the link when you arrive from an ad.</p>
+  <p><b>Conversions API (server-side measurement).</b> Once your request has been accepted, the
+     system that manages our customer records (CRM) also notifies Meta from our server &mdash; this
+     is Meta's &ldquo;Conversions API&rdquo;. That message <b>does include your phone number, but
+     only in hashed form</b>: the number is converted with the SHA-256 algorithm into an
+     irreversible string, and only that result is sent &mdash; never the number itself. Meta cannot
+     recover your number from it; the hash is only compared against hashes already held in Meta's
+     own records, so that your request can be attributed to the right ad. The same applies to
+     requests that reach us through a Facebook or Instagram lead form.</p>
   <p><b>The following is never sent to Meta:</b> your child's name, age or any other personal detail;
-     your own name, phone number or anything you type into the form. Meta's ability to read form fields
+     your own name or anything you type into the form. Your phone number is transmitted only as the
+     hash described above &mdash; never in the clear, and the browser pixel does not send it at all.
+     Meta's ability to read form fields
      automatically (&ldquo;Automatic Advanced Matching&rdquo;) is explicitly disabled in our code. The
      course you select is passed to Meta as a neutral code that does not reveal an age:
      <code>junior</code>, <code>pre_senior</code> or <code>senior</code>.</p>
   <p>If &ldquo;Do Not Track&rdquo; or &ldquo;Global Privacy Control&rdquo; is enabled in your browser, the
-     pixel is not loaded at all and nothing is sent to Meta. You can also stop the pixel by blocking
-     cookies or by using an ad-blocking browser extension. None of this prevents you from submitting a
+     pixel is not loaded at all and nothing is sent to Meta <b>from your browser</b>. You can also
+     stop the pixel by blocking cookies or by using an ad-blocking browser extension. These settings
+     do not, however, affect the server-side message described above (Conversions API): it originates
+     on our server rather than in your browser, and it happens only when you actually submit a
+     request. If you would rather your phone number did not reach Meta even as a hash, you can ask us
+     to delete your data as described in section 8. None of this prevents you from submitting a
      request.</p>
 
   <h2>2. How we use the data</h2>
   <ul>
     <li>to contact you, book a free trial lesson and choose a suitable group for your child;</li>
     <li>to inform you about courses, prices and schedules;</li>
-    <li>to measure advertising performance in aggregated, non-identifying form.</li>
+    <li>to measure advertising performance: to establish which ad your request came from (section 1b sets out exactly what is transmitted and in what form).</li>
   </ul>
   <p>We do not sell or rent your data and do not share it with other companies for their marketing.</p>
 
@@ -201,7 +230,7 @@
   <ul>
     <li>Centre staff who handle enquiries, only to the extent needed for their work;</li>
     <li>the customer database (CRM) and hosting providers we use, only to store and process data on our instructions;</li>
-    <li>Meta Platforms &mdash; for advertising measurement only, and only to the extent listed in section 1b (never your name, your phone number or any data about your child);</li>
+    <li>Meta Platforms &mdash; for advertising measurement only, and only to the extent listed in section 1b (never your name or any data about your child; your phone number only as an irreversible hash);</li>
     <li>competent public authorities, where required by law.</li>
   </ul>
 
